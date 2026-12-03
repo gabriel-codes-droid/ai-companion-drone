@@ -1,0 +1,371 @@
+# -*- coding: utf-8 -*-
+# AI helper drone v2 - true solid (B-rep) CAD model for FreeCAD 0.20 or newer.
+# Rebuilds the printed parts as exact solids from the same dimensions as build_drone.py, then
+#   - exports one STEP per part   -> CAD\STEP_solid\*.step  (assembled position, mm)
+#   - exports the whole assembly  -> CAD\STEP_solid\AI_Helper_Drone_v2_assembly.step
+#   - saves an editable document  -> CAD\AI_Helper_Drone_v2.FCStd
+# Run: FreeCAD > Macro > Macros... > select this file > Execute  (takes 1-3 minutes).
+# Differences from the Blender model: pocket corners are sharp (Blender blends them), arm edges are not rounded.
+import os, math, traceback
+import FreeCAD as App
+import Part
+from FreeCAD import Vector as V
+
+try:
+    HERE = os.path.dirname(os.path.abspath(__file__))
+except NameError:
+    HERE = os.path.join(os.path.expanduser("~"), "Downloads", "A1.1_REPAIRED_r5", "A1.1_REPAIRED", "PCB_A_SENSOR_HUB_IMPLEMENTATION",
+                        "PCB_A", "KiCad_Project", "Drone_Model", "CAD")
+OUT = os.path.join(HERE, "STEP_solid"); os.makedirs(OUT, exist_ok=True)
+LOG = os.path.join(HERE, "freecad_build_log.txt"); open(LOG, "w").write("FreeCAD solid build\n")
+def log(*a):
+    s = " ".join(str(x) for x in a); App.Console.PrintMessage(s + "\n")
+    with open(LOG, "a") as f: f.write(s + "\n")
+
+# ---------------- dimensions (mm) - same as build_drone.py ----------------
+R_OUT = 100.0; WALL = 1.8; R_IN = R_OUT - WALL
+BAY_FLOOR = 70.0; BAY_HW = 21.0; BAY_Z0 = -75.0; BAY_Z1 = 54.0
+DIAG = [45, 135, 225, 315]
+ARM_Z0, ARM_Z1, ARM_HW = 15.0, 27.0, 7.0
+ARM_R0, MOTOR_R = 40.0, 160.0
+HX, PZ, KR = 83.0, 20.5, 5.5
+SLV_L, SLV_TRAVEL = 22.0, 24.0
+DOWEL_AZ = [75, 195, 285]
+CAP_IN = 98.8
+LOCK_A = [0, 180]; LOCK_B = [90, 270]
+SCREEN = (0, 25)
+TOF = [("ToF1_front_left", -18, -8, "lo"), ("ToF2_front_right", 18, -8, "lo"), ("ToF3_left", -90, 16, "up"),
+       ("ToF4_right", 90, 16, "up"), ("ToF5_rear", 180, 16, "up"), ("ToF6_top", 0, 90, "up")]
+
+# ---------------- helpers ----------------
+def az_dir(az):
+    a = math.radians(az); return V(math.sin(a), -math.cos(a), 0)
+def normal(az, el):
+    a, e = math.radians(az), math.radians(el)
+    return V(math.sin(a) * math.cos(e), -math.cos(a) * math.cos(e), math.sin(e))
+def frame_matrix(az, el=0.0):
+    """local z -> outward normal, local y -> up (toward world +Z), local x -> tangent."""
+    n = normal(az, el); up = V(0, 0, 1)
+    y = up - n * up.dot(n)
+    if y.Length < 1e-6: y = V(0, 1, 0)
+    y.normalize(); x = y.cross(n); x.normalize()
+    return App.Matrix(x.x, y.x, n.x, 0, x.y, y.y, n.y, 0, x.z, y.z, n.z, 0, 0, 0, 0, 1)
+def zrot_matrix(deg):
+    m = App.Matrix(); m.rotateZ(math.radians(deg)); return m
+def arm_angle(az):
+    d = az_dir(az); return math.degrees(math.atan2(d.y, d.x))
+def tf(shape, m):
+    s = shape.copy(); s.transformShape(m); return s
+def in_frame(shape, az, el=0.0): return tf(shape, frame_matrix(az, el))
+def rotq(shape, az): return tf(shape, zrot_matrix(arm_angle(az)))
+def box(x0, x1, y0, y1, z0, z1): return Part.makeBox(x1 - x0, y1 - y0, z1 - z0, V(x0, y0, z0))
+AX = {"x": V(1, 0, 0), "y": V(0, 1, 0), "z": V(0, 0, 1)}
+def cyl(r, h, c=(0, 0, 0), axis="z", r2=None):
+    d = AX[axis]; base = V(*c) - d * (h / 2.0)
+    if r2 is None or abs(r2 - r) < 1e-9: return Part.makeCylinder(r, h, base, d)
+    return Part.makeCone(r, r2, h, base, d)
+def sphere(r, c=(0, 0, 0)): return Part.makeSphere(r, V(*c))
+def capbox(x0, x1, y0, y1, z0, z1, cap_lo=None, cap_hi=None):
+    """Box in a radial frame whose low / high z faces follow spheres of radius cap_lo / cap_hi about the drone centre."""
+    za = cap_lo - 4.0 if cap_lo else z0; zb = cap_hi + 4.0 if cap_hi else z1
+    b = box(x0, x1, y0, y1, za, zb)
+    if cap_hi: b = b.common(sphere(cap_hi))
+    if cap_lo: b = b.cut(sphere(cap_lo))
+    return b
+def poly_face(pts):
+    return Part.Face(Part.makePolygon([V(*p) for p in pts] + [V(*pts[0])]))
+def prism_yz(pts, x0, x1):
+    return poly_face([(x0, y, z) for y, z in pts]).extrude(V(x1 - x0, 0, 0))
+def prism_xz(pts, y0, y1):
+    return poly_face([(x, y0, z) for x, z in pts]).extrude(V(0, y1 - y0, 0))
+def frustum(hx0, hy0, z0, hx1, hy1, z1):
+    w0 = Part.makePolygon([V(-hx0, -hy0, z0), V(hx0, -hy0, z0), V(hx0, hy0, z0), V(-hx0, hy0, z0), V(-hx0, -hy0, z0)])
+    w1 = Part.makePolygon([V(-hx1, -hy1, z1), V(hx1, -hy1, z1), V(hx1, hy1, z1), V(-hx1, hy1, z1), V(-hx1, -hy1, z1)])
+    return Part.makeLoft([w0, w1], True)
+def annulus(r_out, r_in, z0, z1, a0=0.0, a1=360.0):
+    if abs(a1 - a0 - 360.0) < 1e-6:
+        return Part.makeCylinder(r_out, z1 - z0, V(0, 0, z0)).cut(Part.makeCylinder(r_in, z1 - z0, V(0, 0, z0)))
+    ring = Part.makeCylinder(r_out, z1 - z0, V(0, 0, z0), V(0, 0, 1), a1 - a0).cut(
+        Part.makeCylinder(r_in, z1 - z0 + 2, V(0, 0, z0 - 1), V(0, 0, 1), a1 - a0 + 2))
+    return tf(ring, zrot_matrix(a0 - 90.0))                     # az -> standard angle = az - 90
+def line_cyl(p1, p2, r):
+    p1, p2 = V(*p1), V(*p2); d = p2 - p1; return Part.makeCylinder(r, d.Length, p1, d.normalize())
+def snap_fingers(az, half_w, y0, y1, nub):
+    a_r, b_r, c_r, d_r = nub; out = []
+    for s in (1, -1):
+        x0, x1 = half_w + 0.35, half_w + 1.95; xi = half_w - 0.4
+        f = capbox(min(s * x0, s * x1), max(s * x0, s * x1), y0, y1, 95, a_r, cap_lo=CAP_IN)
+        f = f.fuse(prism_xz([(s * x0, a_r), (s * xi, b_r), (s * xi, c_r), (s * x0, d_r)], y0, y1))
+        out.append(in_frame(f, az))
+    return out
+def fuse_all(base, tools):
+    tools = [t for t in tools if t is not None]
+    return base.fuse(tools).removeSplitter() if tools else base
+def cut_all(base, tools):
+    tools = [t for t in tools if t is not None]
+    if not tools: return base
+    tool = tools[0].fuse(tools[1:]) if len(tools) > 1 else tools[0]
+    return base.cut(tool).removeSplitter()
+def pol(rho, az): d = az_dir(az); return (d.x * rho, d.y * rho)
+
+PARTS = []   # (id, name, shape, quantity)
+def part(pid, name, qty, fn):
+    try:
+        s = fn()
+        ok = s.isValid(); vol = s.Volume / 1000.0
+        PARTS.append((pid, name, s, qty))
+        log("OK   %-6s %-40s volume %7.1f cm3  valid %s" % (pid, name, vol, ok))
+    except Exception:
+        log("FAIL %-6s %s\n%s" % (pid, name, traceback.format_exc()))
+
+# ======================= hatches =======================
+def hollow_half(upper):
+    shell = sphere(R_OUT).cut(sphere(R_IN))
+    walls, voids = [], []
+    for az in DIAG:
+        walls.append(rotq(box(BAY_FLOOR - WALL, 130, -(BAY_HW + WALL), BAY_HW + WALL, BAY_Z0 - WALL, BAY_Z1 + WALL), az).common(sphere(R_OUT)))
+        voids.append(rotq(box(BAY_FLOOR, 130, -BAY_HW, BAY_HW, BAY_Z0, BAY_Z1), az))
+    body = cut_all(fuse_all(shell, walls), voids)
+    half = box(-150, 150, -150, 150, 0, 150) if upper else box(-150, 150, -150, 150, -150, 0)
+    return body.common(half)
+def tof_frame(az, el):
+    add = [in_frame(capbox(-17.5, 17.5, -11, 11, 91.9, 98.8, cap_hi=98.8), az, el)]
+    cut = [in_frame(frustum(7.0, 4.5, 93.0, 15.5, 13.0, 101.5), az, el), in_frame(box(-11.8, 11.8, -6.7, 6.7, 85.0, 93.5), az, el)]
+    cut += [in_frame(cyl(0.9, 11, (sx, 0, 90.5)), az, el) for sx in (-14.8, 14.8)]
+    return add, cut
+def upper_hatch():
+    ob = hollow_half(True); add, cut = [], []
+    for az in DIAG: add.append(annulus(98.6, 91.2, 0.0, 6.0, az + 18, az + 72))
+    for az in LOCK_A:
+        add.append(in_frame(capbox(-6.5, 6.5, 0, 8, 95, 101.4, cap_lo=CAP_IN, cap_hi=101.4), az))
+        add += snap_fingers(az, 6.5, 0.0, 4.0, (105.55, 105.05, 104.85, 104.6))
+    for az in LOCK_B:
+        add.append(in_frame(capbox(-8, 8, 7.2, 10.5, 95, 102.0, cap_lo=CAP_IN, cap_hi=102.0), az))
+        add.append(in_frame(prism_yz([(7.2, 98.6), (7.2, 101.4), (4.4, 98.6)], -8, 8), az))
+        add += snap_fingers(az, 7.5, 0.0, 3.8, (105.95, 105.4, 105.2, 104.95))
+    add.append(in_frame(capbox(-31, 31, -26, 26, 88.0, 98.8, cap_hi=98.8), *SCREEN))
+    for nm, az, el, cp in TOF:
+        if cp == "up": a, c = tof_frame(az, el); add += a; cut += c
+    ob = fuse_all(ob, add)
+    for az in DIAG:
+        cut.append(in_frame(box(-7.5, 7.5, -1.0, 21.0, BAY_FLOOR - 6, BAY_FLOOR + 6), az, 0))
+        cut.append(in_frame(cyl(7.5, 12, (0, 21.0, BAY_FLOOR), "z"), az, 0))
+    for a in DOWEL_AZ:
+        p = az_dir(a) * 94.3
+        cut.append(cyl(1.9, 6.0, (p.x, p.y, 2.0))); cut.append(cyl(2.4, 0.6, (p.x, p.y, 0.2), r2=1.9))
+    for az in LOCK_A: cut.append(in_frame(cyl(3.2, 2.5, (0, 3.5, 100.45), "z"), az))
+    cut.append(in_frame(frustum(20.0, 15.0, 91.0, 30.5, 25.5, 101.5), *SCREEN))
+    cut.append(in_frame(box(-25.4, 25.4, -20.4, 20.4, 85.0, 91.5), *SCREEN))
+    for sx in (-27.9, 27.9): cut.append(in_frame(cyl(0.9, 8.0, (sx, 0, 89.0)), *SCREEN))
+    for k in range(16): cut.append(in_frame(box(-1.6, 1.6, -6, 6, 88, 106), 11.25 + 22.5 * k, 60))
+    return cut_all(ob, cut)
+def lower_hatch():
+    ob = hollow_half(False); add, cut = [], []
+    for az in DIAG: add.append(annulus(98.6, 91.2, -6.0, 0.0, az + 18, az + 72))
+    for a in DOWEL_AZ:
+        p = az_dir(a) * 94.3
+        add.append(cyl(1.75, 4.2, (p.x, p.y, 1.1))); add.append(cyl(1.75, 0.8, (p.x, p.y, 3.6), r2=0.95))
+    for az in LOCK_A:
+        for s in (1, -1): add.append(in_frame(capbox(min(3.5 * s, 6.5 * s), max(3.5 * s, 6.5 * s), -17, -11, 95, 106.75, cap_lo=CAP_IN), az))
+    for az in LOCK_B:
+        for s in (1, -1): add.append(in_frame(capbox(min(4.85 * s, 8.35 * s), max(4.85 * s, 8.35 * s), -12, -6, 95, 107.0, cap_lo=CAP_IN), az))
+    for az in (0, 90, 180, 270): add.append(in_frame(capbox(-7, 7, -36, -31, 82, 98.9, cap_hi=98.9), az))
+    for nm, az, el, cp in TOF:
+        if cp == "lo": a, c = tof_frame(az, el); add += a; cut += c
+    ob = fuse_all(ob, add)
+    for az in LOCK_A: cut.append(in_frame(cyl(0.925, 16, (0, -14, 103.25), "x"), az))
+    for az in LOCK_B: cut.append(in_frame(cyl(0.925, 20, (0, -9, 103.8), "x"), az))
+    for az in (0, 90, 180, 270): cut.append(in_frame(cyl(2.1, 6.0, (0, -33.5, 87.0), "y"), az))
+    cut.append(cyl(20.0, 16, (0, 0, -97)))
+    for a in (0, 90, 180, 270): cut.append(cyl(1.45, 20, (27 * math.cos(math.radians(a)), 27 * math.sin(math.radians(a)), -95)))
+    for k in range(16): cut.append(in_frame(box(-1.6, 1.6, -6, 6, 88, 106), 11.25 + 22.5 * k, -52))
+    cut.append(in_frame(box(-6.5, 6.5, -3.5, 3.5, 88, 106), 0, -28))
+    for sx in (-10, 10): cut.append(in_frame(cyl(0.9, 18, (sx, 0, 97)), 0, -28))
+    cut.append(in_frame(cyl(6.1, 18, (0, 0, 97)), 200, -10))
+    cut.append(in_frame(box(-8.3, 8.3, -4.3, 4.3, 88, 106), 160, -10))
+    for sx in (-12.5, 12.5): cut.append(in_frame(cyl(1.6, 18, (sx, 0, 97)), 160, -10))
+    return cut_all(ob, cut)
+
+# ======================= locks and holders =======================
+def lock_a():
+    az = 0
+    ob = in_frame(capbox(-6.5, 6.5, -10.6, 7.0, 101.75, 104.75, cap_lo=101.75, cap_hi=104.75), az)
+    ob = fuse_all(ob, [in_frame(box(-3.15, 3.15, -14, -10.4, 102.15, 104.35), az), in_frame(cyl(2.8, 6.3, (0, -14, 103.25), "x"), az),
+                       in_frame(capbox(-6.5, 6.5, 5.0, 7.0, 104.6, 105.8, cap_lo=104.6, cap_hi=105.8), az)])
+    return cut_all(ob, [in_frame(cyl(1.05, 10, (0, -14, 103.25), "x"), az), in_frame(cyl(3.2, 2.5, (0, 3.5, 102.85), "z"), az)])
+def lock_b():
+    az = 90
+    ob = in_frame(capbox(-7.5, 7.5, -5.5, 13.4, 102.4, 105.2, cap_lo=102.4, cap_hi=105.2), az)
+    ob = fuse_all(ob, [in_frame(cyl(3.0, 9.0, (0, -9, 103.8), "x"), az), in_frame(box(-4.5, 4.5, -9, -5.3, 102.4, 105.2), az),
+                       in_frame(capbox(-7.5, 7.5, 10.9, 13.4, 100.35, 102.7, cap_lo=100.35, cap_hi=102.7), az),
+                       in_frame(capbox(-7.5, 7.5, 11.4, 13.4, 105.0, 107.2, cap_lo=105.0, cap_hi=107.2), az)])
+    return cut_all(ob, [in_frame(cyl(1.05, 12, (0, -9, 103.8), "x"), az)])
+def screen_retainer():
+    ob = in_frame(box(-31, 31, -26, 26, 86.0, 88.0), *SCREEN)
+    return cut_all(ob, [in_frame(cyl(1.2, 4, (sx, 0, 87)), *SCREEN) for sx in (-27.9, 27.9)] + [in_frame(box(-10, 10, -24, -20, 84, 90), *SCREEN)])
+def tof_retainer():
+    az, el = TOF[0][1], TOF[0][2]
+    ob = in_frame(box(-17.5, 17.5, -6.0, 6.0, 90.3, 91.9), az, el)
+    return cut_all(ob, [in_frame(cyl(1.2, 4, (sx, 0, 91)), az, el) for sx in (-14.8, 14.8)] + [in_frame(box(-5, 5, -2, 2, 89, 93), az, el)])
+
+# ======================= decks =======================
+def deck1():
+    ob = cyl(78, 3.0, (0, 0, 13.5)); cut = []
+    for sx in (-15.25, 15.25):
+        for sy in (-15.25, 15.25): cut.append(cyl(1.7, 6, (sx, sy, 13.5)))
+    for az in (0, 90, 180, 270):
+        for rho in (59.4, 70.0): x, y = pol(rho, az); cut.append(cyl(1.7, 6, (x, y, 13.5)))
+        x, y = pol(40, az); cut.append(cyl(5.0, 6, (x, y, 13.5)))
+    for az in DIAG:
+        for rho in (48, 60): x, y = pol(rho, az); cut.append(cyl(1.7, 6, (x, y, 13.5)))
+        cut.append(in_frame(box(-24.5, 24.5, 0, 25, 66, 100), az))
+    for k in range(8): x, y = pol(38, 22.5 + 45 * k); cut.append(cyl(8.0, 6, (x, y, 13.5)))
+    for a in [90 * k + s for k in range(4) for s in (-15, 15)]:
+        for rho in (69.5, 74.5):
+            x, y = pol(rho, a); cut.append(tf(rotq(box(-1.0, 1.0, -2.0, 2.0, 10, 17), a), App.Matrix(1, 0, 0, x, 0, 1, 0, y, 0, 0, 1, 0, 0, 0, 0, 1)))
+    return cut_all(ob, cut)
+def deck2():
+    ob = cyl(90, 3.0, (0, 0, -29.5)); cut = [in_frame(box(-24.5, 24.5, -40, -20, 66, 100), az) for az in DIAG]
+    for az in (0, 90, 180, 270):
+        for rho in (85.0, 70.0): x, y = pol(rho, az); cut.append(cyl(1.7, 6, (x, y, -29.5)))
+    for sx in (-18, 18):
+        for sy in (-20.5, 20.5): cut.append(box(sx - 11, sx + 11, sy - 1.5, sy + 1.5, -33, -26))
+    for sx in (-29, 29):
+        for sy in (-42 - 11.5, -42 + 11.5): cut.append(cyl(1.35, 6, (sx, sy, -29.5)))
+    for (x, y, r) in ((-46, -12, 6), (52, -30, 9), (25, -70, 6), (-55, 35, 8), (55, 35, 8)): cut.append(cyl(r, 6, (x, y, -29.5)))
+    for a in [90 * k + s for k in range(4) for s in (-15, 15)]:
+        for rho in (77.5, 82.5):
+            x, y = pol(rho, a); cut.append(tf(rotq(box(-1.0, 1.0, -2.0, 2.0, -33, -26), a), App.Matrix(1, 0, 0, x, 0, 1, 0, y, 0, 0, 1, 0, 0, 0, 0, 1)))
+    return cut_all(ob, cut)
+
+# ======================= folding arms =======================
+AZ1 = DIAG[0]
+def arm_inner():
+    ob = box(ARM_R0, HX - KR - 0.3, -ARM_HW, ARM_HW, ARM_Z0, ARM_Z1); add = []
+    for s in (1, -1):
+        y0, y1 = sorted((s * 3.6, s * 7.0))
+        add += [box(HX - KR - 0.5, HX, y0, y1, ARM_Z0, ARM_Z1), box(HX, HX + KR, y0, y1, PZ, ARM_Z1), cyl(KR, 3.4, (HX, s * 5.3, PZ), "y")]
+    ob = fuse_all(ob, add)
+    ob = cut_all(ob, [cyl(1.7, 20, (x, 0, 21)) for x in (48, 60)] + [cyl(1.6, 20, (HX, 0, PZ), "y")])
+    return rotq(ob, AZ1)
+def arm_outer():
+    ob = box(HX + KR + 0.3, MOTOR_R, -ARM_HW, ARM_HW, ARM_Z0, ARM_Z1)
+    ob = fuse_all(ob, [cyl(7.0, 8.0, (MOTOR_R, 0, 19.0), r2=15.0), cyl(15.0, 4.0, (MOTOR_R, 0, 25.0)),
+                       box(HX, HX + KR + 0.5, -3.4, 3.4, ARM_Z0, ARM_Z1), box(HX - KR - 0.1, HX, -3.4, 3.4, PZ, ARM_Z1),
+                       cyl(KR, 6.8, (HX, 0, PZ), "y")])
+    cut = [cyl(1.6, 20, (MOTOR_R + sx, sy, 21)) for sx in (-8, 8) for sy in (-8, 8)]
+    cut += [cyl(4.25, 20, (MOTOR_R, 0, 21)), box(HX + 9, 150, -4, 4, 14, 18), cyl(2.5, 20, (146, 0, 21)), cyl(1.65, 12, (HX, 0, PZ), "y")]
+    cut += [cyl(0.9, 1.0, (xd, 0, ARM_Z1 - 0.4), r2=1.8) for xd in (HX + 8, HX + 8 + SLV_TRAVEL)]
+    return rotq(cut_all(ob, cut), AZ1)
+def sleeve():
+    x0, x1 = HX - SLV_L / 2, HX + SLV_L / 2
+    ob = box(x0, x1, -8.9, 8.9, 10.6, 28.9)
+    cut = [box(x0 - 1, x1 + 1, -7.3, 7.3, 14.7, 27.3), box(x0 - 1, x1 + 1, -3.6, 3.6, 12.2, 14.8)]
+    for s in (1, -1):
+        y0, y1 = sorted((s * 7.0, s * 10.0)); cut += [box(x0 - 1, HX, y0, y1, PZ - 3.2, PZ + 3.2), cyl(3.2, 4.0, (HX, s * 8.5, PZ), "y")]
+        y0, y1 = sorted((s * 3.0, s * 3.8)); cut.append(box(HX + 1, HX + 9.8, y0, y1, 26.5, 30))
+    cut.append(box(HX + 9.0, HX + 9.8, -3.8, 3.8, 26.5, 30))
+    ob = cut_all(ob, cut)
+    ob = fuse_all(ob, [cyl(0.7, 0.75, (HX + 8, 0, 26.975), r2=1.5)])
+    return rotq(ob, AZ1)
+def prop_hub():
+    ob = fuse_all(cyl(9, 5, (MOTOR_R, 0, 48.5)), [box(MOTOR_R - 14, MOTOR_R + 14, -5, 5, 46, 51)])
+    ob = cut_all(ob, [cyl(2.6, 8, (MOTOR_R, 0, 48.5)), cyl(1.1, 8, (MOTOR_R + 10, 3, 48.5)), cyl(1.1, 8, (MOTOR_R - 10, -3, 48.5))])
+    return rotq(ob, AZ1)
+
+# ======================= stands, guards =======================
+def stand(s, pair):
+    ob = cyl(4.5, 228, (s * 100, 0, -146), "y"); add, cut = [], []
+    for az in pair:
+        d = az_dir(az)
+        add.append(rotq(box(112, 124, -10.2, 10.2, 11, 29.4), az))
+        p1 = d * 118 + V(0, 0, 14); add.append(line_cyl((p1.x, p1.y, p1.z), (s * 100, (96 if d.y > 0 else -96), -146), 3.8))
+        cut += [rotq(box(100, 136, -7.2, 7.2, 14.8, 27.2), az), rotq(box(100, 136, -6.2, 6.2, 26.0, 32.0), az)]
+    return cut_all(fuse_all(ob, add), cut)
+def guard():
+    ring = tf(annulus(70.2, 68.0, 47.0, 55.0), App.Matrix(1, 0, 0, MOTOR_R, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1))
+    add = [box(128, 140, -10.2, 10.2, 11, 29.4)]
+    for s in (1, -1):
+        t = math.radians(50); add.append(line_cyl((134, s * 8.5, 27.5), (MOTOR_R - 69.1 * math.cos(t), s * 69.1 * math.sin(t), 48.0), 2.2))
+    ob = cut_all(fuse_all(ring, add), [box(120, 150, -7.2, 7.2, 14.8, 27.2), box(120, 150, -6.2, 6.2, 26.0, 32.0)])
+    return rotq(ob, AZ1)
+
+# ======================= camera pod =======================
+def ring_between(lo_shape, hi_cut, z0, z1):
+    return annulus(34.0, 20.4, z0, z1).common(lo_shape).cut(hi_cut)
+def cam_flange():
+    ob = annulus(34.0, 20.4, -112, -85).common(sphere(100.25, (0, 0, -4.0))).cut(sphere(100.25))
+    return cut_all(ob, [cyl(1.45, 20, (27 * math.cos(math.radians(a)), 27 * math.sin(math.radians(a)), -100)) for a in (0, 90, 180, 270)])
+def cam_ring():
+    r = R_IN - 0.05
+    ob = annulus(34.0, 20.4, -105, -80).common(sphere(r)).cut(sphere(r, (0, 0, 4.0)))
+    return cut_all(ob, [cyl(1.45, 20, (27 * math.cos(math.radians(a)), 27 * math.sin(math.radians(a)), -92)) for a in (0, 90, 180, 270)])
+def servo_bracket():
+    return cut_all(box(-31, 31, -8, 8, -88.2, -85.7), [box(-11.7, 11.7, -6.3, 6.3, -90, -84), cyl(1.0, 5, (-13.75, 0, -87)), cyl(1.0, 5, (13.75, 0, -87)),
+                                                       cyl(1.45, 5, (-27, 0, -87)), cyl(1.45, 5, (27, 0, -87))])
+def yoke():
+    ob = fuse_all(box(-21.5, 21.5, -4, 4, -108, -105), [box(sx - 1.5, sx + 1.5, -4, 4, -130, -106) for sx in (-19.5, 19.5)] + [cyl(10, 3, (0, 0, -106.5))])
+    return cut_all(ob, [cyl(1.1, 50, (0, 0, -124), "x"), cyl(3.5, 6, (0, 0, -106.5))])
+def ball(front):
+    c = (0, 0, -124)
+    b = sphere(16.0, c).cut(sphere(14.4, c))
+    b = b.common(box(-20, 20, -20, 0, -145, -100) if front else box(-20, 20, 0, 20, -145, -100))
+    cut = [cyl(1.1, 40, c, "x"), cyl(4.5, 6, (0, -15, -124), "y") if front else cyl(3.0, 6, (0, 15, -124), "y")]
+    return cut_all(b, cut)
+
+# ======================= build =======================
+part("P01", "Upper_hatch", 1, upper_hatch)
+part("P02", "Lower_hatch", 1, lower_hatch)
+part("P03", "Lock_A_magnetic_tab", 2, lock_a)
+part("P04", "Lock_B_flip_clip_lever", 2, lock_b)
+part("P05", "Deck_1_flight_deck", 1, deck1)
+part("P06", "Deck_2_power_deck", 1, deck2)
+part("P07A", "Arm_inner_hinge_fork", 4, arm_inner)
+part("P07B", "Arm_outer_folding", 4, arm_outer)
+part("P08", "Landing_stand_right", 1, lambda: stand(1, (45, 135)))
+part("P08", "Landing_stand_left", 1, lambda: stand(-1, (315, 225)))
+part("P09", "Prop_guard", 4, guard)
+part("P10", "Screen_retainer", 1, screen_retainer)
+part("P11", "ToF_retainer", 6, tof_retainer)
+part("P12", "Prop_hub", 4, prop_hub)
+part("P13", "Camera_outer_flange", 1, cam_flange)
+part("P14", "Camera_inner_ring", 1, cam_ring)
+part("P15", "Yaw_servo_bracket", 1, servo_bracket)
+part("P16", "Camera_yoke", 1, yoke)
+part("P17", "Camera_ball_front", 1, lambda: ball(True))
+part("P17", "Camera_ball_rear", 1, lambda: ball(False))
+part("P18", "Arm_lock_sleeve", 4, sleeve)
+
+# ---------------- export ----------------
+doc = App.newDocument("AI_Helper_Drone_v2")
+asm = []
+REPEAT = {"P07A": 4, "P07B": 4, "P09": 4, "P12": 4, "P18": 4}       # copies around the diagonals for the assembly
+for pid, name, s, qty in PARTS:
+    fn = "%s_%s_x%s.step" % (pid, name, qty)
+    try:
+        s.exportStep(os.path.join(OUT, fn))
+    except Exception:
+        log("STEP export failed", fn, traceback.format_exc())
+    n = REPEAT.get(pid, 1)
+    for k in range(n):
+        o = doc.addObject("Part::Feature", "%s_%s%s" % (pid, name, ("_%d" % (k + 1)) if n > 1 else ""))
+        o.Shape = tf(s, zrot_matrix(90.0 * k)) if k else s
+        asm.append(o)
+for pid, name, s, qty in PARTS:                                       # second Lock A tab / Lock B lever / ToF retainers
+    if pid == "P03":
+        o = doc.addObject("Part::Feature", "P03_Lock_A_tab_rear"); o.Shape = tf(s, zrot_matrix(180)); asm.append(o)
+    if pid == "P04":
+        o = doc.addObject("Part::Feature", "P04_Lock_B_lever_left"); o.Shape = tf(s, zrot_matrix(180)); asm.append(o)
+doc.recompute()
+try:
+    import Import
+    Import.export(asm, os.path.join(OUT, "AI_Helper_Drone_v2_assembly.step"))
+except Exception:
+    Part.makeCompound([o.Shape for o in asm]).exportStep(os.path.join(OUT, "AI_Helper_Drone_v2_assembly.step"))
+doc.saveAs(os.path.join(HERE, "AI_Helper_Drone_v2.FCStd"))
+try:
+    import FreeCADGui as Gui
+    Gui.SendMsgToActiveView("ViewFit"); Gui.activeDocument().activeView().viewIsometric()
+except Exception:
+    pass
+log("DONE: %d parts, STEP files in %s" % (len(PARTS), OUT))

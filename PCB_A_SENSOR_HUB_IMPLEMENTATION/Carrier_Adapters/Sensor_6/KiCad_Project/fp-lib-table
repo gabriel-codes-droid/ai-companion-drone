@@ -1,0 +1,3 @@
+(fp_lib_table
+ (lib (name "Pololu_Adapter")(type "KiCad")(uri "${KIPRJMOD}/Libraries/Pololu_Adapter.pretty")(options "")(descr "Pololu VL53L8CX adapter footprints"))
+)

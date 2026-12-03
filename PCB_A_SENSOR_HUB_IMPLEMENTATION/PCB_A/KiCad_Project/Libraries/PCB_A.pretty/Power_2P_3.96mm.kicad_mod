@@ -1,0 +1,7 @@
+(footprint "Power_2P_3.96mm" (layer "F.Cu") (at 87 50 0) (uuid "00000000-0000-4000-8000-000000000151")
+(property "Reference" "J14" (at 0 -4 0) (layer "F.SilkS") (effects (font (size 1 1))))
+(property "Value" "5V 2A INPUT" (at 0 4 0) (layer "F.Fab") (effects (font (size 1 1))))
+(attr through_hole)
+(pad "1" thru_hole rect (at 0 0) (size 2.2 2.2) (drill 1.7) (layers "*.Cu" "*.Mask") (uuid "00000000-0000-4000-8000-000000000152"))
+(pad "2" thru_hole rect (at 3.96 0) (size 2.2 2.2) (drill 1.7) (layers "*.Cu" "*.Mask") (uuid "00000000-0000-4000-8000-000000000153"))
+)

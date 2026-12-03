@@ -1,0 +1,9 @@
+* text=auto
+*.blend binary
+*.stl binary
+*.png binary
+*.jpg binary
+*.pdf binary
+*.step -text
+*.gbr -text
+*.drl -text

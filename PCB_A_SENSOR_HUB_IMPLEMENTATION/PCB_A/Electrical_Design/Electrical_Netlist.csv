@@ -1,0 +1,127 @@
+Reference,Pad,Net,Notes
+U1,1,GND,Assigned PCB pad net
+U1,2,GND,Assigned PCB pad net
+U1,3,RESET_N,Assigned PCB pad net
+U1,4,S0_SDA,Assigned PCB pad net
+U1,5,S0_SCL,Assigned PCB pad net
+U1,6,S1_SDA,Assigned PCB pad net
+U1,7,S1_SCL,Assigned PCB pad net
+U1,8,S2_SDA,Assigned PCB pad net
+U1,9,S2_SCL,Assigned PCB pad net
+U1,10,S3_SDA,Assigned PCB pad net
+U1,11,S3_SCL,Assigned PCB pad net
+U1,12,GND,Assigned PCB pad net
+U1,24,+3V3_LOGIC,Assigned PCB pad net
+U1,23,HOST_SDA,Assigned PCB pad net
+U1,22,HOST_SCL,Assigned PCB pad net
+U1,21,GND,Assigned PCB pad net
+U1,20,NC,Intentionally unconnected / no net
+U1,19,NC,Intentionally unconnected / no net
+U1,18,NC,Intentionally unconnected / no net
+U1,17,NC,Intentionally unconnected / no net
+U1,16,S5_SCL,Assigned PCB pad net
+U1,15,S5_SDA,Assigned PCB pad net
+U1,14,S4_SCL,Assigned PCB pad net
+U1,13,S4_SDA,Assigned PCB pad net
+J1,1,NC,Intentionally unconnected / no net
+J1,2,NC,Intentionally unconnected / no net
+J1,3,+5V_SENSOR,Assigned PCB pad net
+J1,4,S0_SDA,Assigned PCB pad net
+J1,5,S0_SCL,Assigned PCB pad net
+J1,6,NC,Intentionally unconnected / no net
+J1,7,NC,Intentionally unconnected / no net
+J1,8,NC,Intentionally unconnected / no net
+J1,9,GND,Assigned PCB pad net
+J2,1,GND,Assigned PCB pad net
+J2,2,NC,Intentionally unconnected / no net
+J2,3,NC,Intentionally unconnected / no net
+J2,4,GND,Assigned PCB pad net
+J3,1,NC,Intentionally unconnected / no net
+J3,2,NC,Intentionally unconnected / no net
+J3,3,+5V_SENSOR,Assigned PCB pad net
+J3,4,S1_SDA,Assigned PCB pad net
+J3,5,S1_SCL,Assigned PCB pad net
+J3,6,NC,Intentionally unconnected / no net
+J3,7,NC,Intentionally unconnected / no net
+J3,8,NC,Intentionally unconnected / no net
+J3,9,GND,Assigned PCB pad net
+J4,1,GND,Assigned PCB pad net
+J4,2,NC,Intentionally unconnected / no net
+J4,3,NC,Intentionally unconnected / no net
+J4,4,GND,Assigned PCB pad net
+J5,1,NC,Intentionally unconnected / no net
+J5,2,NC,Intentionally unconnected / no net
+J5,3,+5V_SENSOR,Assigned PCB pad net
+J5,4,S2_SDA,Assigned PCB pad net
+J5,5,S2_SCL,Assigned PCB pad net
+J5,6,NC,Intentionally unconnected / no net
+J5,7,NC,Intentionally unconnected / no net
+J5,8,NC,Intentionally unconnected / no net
+J5,9,GND,Assigned PCB pad net
+J6,1,GND,Assigned PCB pad net
+J6,2,NC,Intentionally unconnected / no net
+J6,3,NC,Intentionally unconnected / no net
+J6,4,GND,Assigned PCB pad net
+J7,1,NC,Intentionally unconnected / no net
+J7,2,NC,Intentionally unconnected / no net
+J7,3,+5V_SENSOR,Assigned PCB pad net
+J7,4,S3_SDA,Assigned PCB pad net
+J7,5,S3_SCL,Assigned PCB pad net
+J7,6,NC,Intentionally unconnected / no net
+J7,7,NC,Intentionally unconnected / no net
+J7,8,NC,Intentionally unconnected / no net
+J7,9,GND,Assigned PCB pad net
+J8,1,GND,Assigned PCB pad net
+J8,2,NC,Intentionally unconnected / no net
+J8,3,NC,Intentionally unconnected / no net
+J8,4,GND,Assigned PCB pad net
+J9,1,NC,Intentionally unconnected / no net
+J9,2,NC,Intentionally unconnected / no net
+J9,3,+5V_SENSOR,Assigned PCB pad net
+J9,4,S4_SDA,Assigned PCB pad net
+J9,5,S4_SCL,Assigned PCB pad net
+J9,6,NC,Intentionally unconnected / no net
+J9,7,NC,Intentionally unconnected / no net
+J9,8,NC,Intentionally unconnected / no net
+J9,9,GND,Assigned PCB pad net
+J10,1,GND,Assigned PCB pad net
+J10,2,NC,Intentionally unconnected / no net
+J10,3,NC,Intentionally unconnected / no net
+J10,4,GND,Assigned PCB pad net
+J11,1,NC,Intentionally unconnected / no net
+J11,2,NC,Intentionally unconnected / no net
+J11,3,+5V_SENSOR,Assigned PCB pad net
+J11,4,S5_SDA,Assigned PCB pad net
+J11,5,S5_SCL,Assigned PCB pad net
+J11,6,NC,Intentionally unconnected / no net
+J11,7,NC,Intentionally unconnected / no net
+J11,8,NC,Intentionally unconnected / no net
+J11,9,GND,Assigned PCB pad net
+J12,1,GND,Assigned PCB pad net
+J12,2,NC,Intentionally unconnected / no net
+J12,3,NC,Intentionally unconnected / no net
+J12,4,GND,Assigned PCB pad net
+J13,1,GND,Assigned PCB pad net
+J13,2,+3V3_LOGIC,Assigned PCB pad net
+J13,3,HOST_SDA,Assigned PCB pad net
+J13,4,HOST_SCL,Assigned PCB pad net
+J13,5,RESET_N,Assigned PCB pad net
+J13,6,NC,Intentionally unconnected / no net
+J14,1,+5V_RAW,Assigned PCB pad net
+J14,2,GND,Assigned PCB pad net
+F1,1,+5V_FUSED,Assigned PCB pad net
+F1,2,+5V_RAW,Assigned PCB pad net
+D1,1,+5V_SENSOR,Assigned PCB pad net
+D1,2,+5V_FUSED,Assigned PCB pad net
+R1,1,+3V3_LOGIC,Assigned PCB pad net
+R1,2,HOST_SDA,Assigned PCB pad net
+R2,1,+3V3_LOGIC,Assigned PCB pad net
+R2,2,HOST_SCL,Assigned PCB pad net
+R3,1,+3V3_LOGIC,Assigned PCB pad net
+R3,2,RESET_N,Assigned PCB pad net
+C1,1,+3V3_LOGIC,Assigned PCB pad net
+C1,2,GND,Assigned PCB pad net
+C2,1,+3V3_LOGIC,Assigned PCB pad net
+C2,2,GND,Assigned PCB pad net
+C3,1,+5V_SENSOR,Assigned PCB pad net
+C3,2,GND,Assigned PCB pad net

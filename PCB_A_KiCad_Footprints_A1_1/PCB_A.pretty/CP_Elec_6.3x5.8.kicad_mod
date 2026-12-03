@@ -1,0 +1,7 @@
+(footprint "CP_Elec_6.3x5.8" (layer "F.Cu") (at 68.0000 55.0000 0) (uuid "00000000-0000-4000-8000-000000000189")
+(property "Reference" "C3" (at 0 -3 0) (layer "F.SilkS") (uuid "00000000-0000-4000-8000-000000000190") (effects (font (size 0.9 0.9) (thickness 0.15))))
+(property "Value" "220uF 10V low-ESR" (at 0 3 0) (layer "F.Fab") (uuid "00000000-0000-4000-8000-000000000191") (effects (font (size 0.8 0.8) (thickness 0.12))))
+(attr smd)
+(pad "1" smd roundrect (at -1.6000 0.0000) (size 2.000 2.400) (layers "F.Cu" "F.Paste" "F.Mask") (uuid "00000000-0000-4000-8000-000000000192"))
+(pad "2" smd roundrect (at 1.6000 0.0000) (size 2.000 2.400) (layers "F.Cu" "F.Paste" "F.Mask") (uuid "00000000-0000-4000-8000-000000000193"))
+)

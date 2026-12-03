@@ -1,0 +1,2 @@
+MECHANICAL PLACEHOLDER ONLY — NOT AN ELECTRICAL ADAPTER
+The 13-hole physical-to-electrical mapping is not verified. No schematic or signal routing is released. Do not fabricate. See ../../Adapter_Pinout.md for the exact missing evidence required.

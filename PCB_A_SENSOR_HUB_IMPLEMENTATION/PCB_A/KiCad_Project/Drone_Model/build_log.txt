@@ -1,0 +1,259 @@
+v2 build started
+  base upper shell non-manifold edges 0
+    candidate EXACT non-manifold 56
+    candidate MANIFOLD non-manifold 0
+  bool UNION upper_add solver FLOAT rejected (vol 132071 -> 52852, verts 18715)
+  bool UNION      upper_add              MANIFOLD vol 132071 -> 188456 (best, non-manifold 0)
+    candidate EXACT non-manifold 2918
+    candidate MANIFOLD non-manifold 0
+    candidate FLOAT non-manifold 355
+  bool DIFFERENCE upper_cut              MANIFOLD vol 188456 -> 153065 (best, non-manifold 0)
+OK   upper hatch
+    candidate EXACT non-manifold 22
+    candidate MANIFOLD non-manifold 0
+  bool UNION lower_add solver FLOAT rejected (vol 128325 -> 88362, verts 18339)
+  bool UNION      lower_add              MANIFOLD vol 128325 -> 155889 (best, non-manifold 0)
+    candidate EXACT non-manifold 2104
+    candidate MANIFOLD non-manifold 0
+    candidate FLOAT non-manifold 0
+  bool DIFFERENCE lower_cut              MANIFOLD vol 155889 -> 146032 (best, non-manifold 0)
+OK   lower hatch
+    candidate EXACT non-manifold 6
+    candidate MANIFOLD non-manifold 0
+    candidate FLOAT non-manifold 80
+  bool UNION      tabA_add               MANIFOLD vol 688 -> 917 (best, non-manifold 0)
+    candidate EXACT non-manifold 5
+    candidate MANIFOLD non-manifold 0
+    candidate FLOAT non-manifold 122
+  bool DIFFERENCE tabA_cut               MANIFOLD vol 917 -> 807 (best, non-manifold 0)
+    candidate EXACT non-manifold 6
+    candidate MANIFOLD non-manifold 0
+    candidate FLOAT non-manifold 65
+  bool UNION      tabA_add               MANIFOLD vol 688 -> 917 (best, non-manifold 0)
+    candidate EXACT non-manifold 5
+    candidate MANIFOLD non-manifold 0
+    candidate FLOAT non-manifold 125
+  bool DIFFERENCE tabA_cut               MANIFOLD vol 917 -> 807 (best, non-manifold 0)
+    candidate EXACT non-manifold 8
+    candidate MANIFOLD non-manifold 0
+    candidate FLOAT non-manifold 221
+  bool UNION      leverB_add             MANIFOLD vol 796 -> 1276 (best, non-manifold 0)
+    candidate EXACT non-manifold 6
+    candidate MANIFOLD non-manifold 0
+    candidate FLOAT non-manifold 122
+  bool DIFFERENCE leverB_cut             MANIFOLD vol 1276 -> 1230 (best, non-manifold 0)
+    candidate EXACT non-manifold 8
+    candidate MANIFOLD non-manifold 0
+    candidate FLOAT non-manifold 210
+  bool UNION      leverB_add             MANIFOLD vol 796 -> 1276 (best, non-manifold 0)
+    candidate EXACT non-manifold 6
+    candidate MANIFOLD non-manifold 0
+    candidate FLOAT non-manifold 122
+  bool DIFFERENCE leverB_cut             MANIFOLD vol 1276 -> 1230 (best, non-manifold 0)
+OK   locks
+  bool DIFFERENCE scr_ret                EXACT    vol 6407 -> 6229
+  bool DIFFERENCE tof_ret                EXACT    vol 660 -> 582
+  bool DIFFERENCE tof_ret                EXACT    vol 660 -> 582
+  bool DIFFERENCE tof_ret                EXACT    vol 660 -> 582
+  bool DIFFERENCE tof_ret                EXACT    vol 660 -> 582
+  bool DIFFERENCE tof_ret                EXACT    vol 660 -> 582
+  bool DIFFERENCE tof_ret                EXACT    vol 660 -> 582
+OK   holders
+  bool DIFFERENCE deck1                  EXACT    vol 57317 -> 44390
+  bool DIFFERENCE deck2                  EXACT    vol 76310 -> 59182
+OK   decks
+    candidate EXACT non-manifold 0
+    candidate MANIFOLD non-manifold 0
+    candidate FLOAT non-manifold 14
+  bool UNION      arm_in_add_1           EXACT    vol 6212 -> 7088 (best, non-manifold 0)
+    candidate EXACT non-manifold 11
+    candidate MANIFOLD non-manifold 0
+    candidate FLOAT non-manifold 73
+  bool DIFFERENCE arm_in_cut_1           MANIFOLD vol 7088 -> 6816 (best, non-manifold 0)
+    candidate EXACT non-manifold 0
+    candidate MANIFOLD non-manifold 0
+    candidate FLOAT non-manifold 53
+  bool UNION      arm_out_add_1          EXACT    vol 11890 -> 16822 (best, non-manifold 0)
+    candidate EXACT non-manifold 0
+    candidate MANIFOLD non-manifold 0
+    candidate FLOAT non-manifold 25
+  bool DIFFERENCE arm_out_cut_1          EXACT    vol 16822 -> 14261 (best, non-manifold 0)
+    candidate EXACT non-manifold 0
+    candidate MANIFOLD non-manifold 0
+    candidate FLOAT non-manifold 0
+  bool DIFFERENCE sleeve_bore_1          EXACT    vol 7152 -> 3105 (best, non-manifold 0)
+    candidate EXACT non-manifold 0
+    candidate MANIFOLD non-manifold 0
+    candidate FLOAT non-manifold 165
+  bool DIFFERENCE sleeve_cut_1           EXACT    vol 3105 -> 2402 (best, non-manifold 0)
+    candidate EXACT non-manifold 0
+    candidate MANIFOLD non-manifold 0
+    candidate FLOAT non-manifold 0
+  bool UNION      sleeve_bump_1          EXACT    vol 2402 -> 2405 (best, non-manifold 0)
+  bool UNION      hub                    EXACT    vol 1267 -> 1792
+  bool DIFFERENCE hub_holes              EXACT    vol 1792 -> 1648
+    candidate EXACT non-manifold 0
+    candidate MANIFOLD non-manifold 0
+    candidate FLOAT non-manifold 1
+  bool UNION      arm_in_add_2           EXACT    vol 6212 -> 7088 (best, non-manifold 0)
+    candidate EXACT non-manifold 21
+    candidate MANIFOLD non-manifold 0
+    candidate FLOAT non-manifold 52
+  bool DIFFERENCE arm_in_cut_2           MANIFOLD vol 7088 -> 6816 (best, non-manifold 0)
+    candidate EXACT non-manifold 0
+    candidate MANIFOLD non-manifold 0
+    candidate FLOAT non-manifold 62
+  bool UNION      arm_out_add_2          EXACT    vol 11890 -> 16822 (best, non-manifold 0)
+    candidate EXACT non-manifold 0
+    candidate MANIFOLD non-manifold 0
+    candidate FLOAT non-manifold 25
+  bool DIFFERENCE arm_out_cut_2          EXACT    vol 16822 -> 14261 (best, non-manifold 0)
+    candidate EXACT non-manifold 0
+    candidate MANIFOLD non-manifold 0
+    candidate FLOAT non-manifold 0
+  bool DIFFERENCE sleeve_bore_2          EXACT    vol 7152 -> 3105 (best, non-manifold 0)
+    candidate EXACT non-manifold 0
+    candidate MANIFOLD non-manifold 0
+  bool DIFFERENCE sleeve_cut_2 solver FLOAT rejected (vol 3105 -> 3364, verts 219)
+  bool DIFFERENCE sleeve_cut_2           EXACT    vol 3105 -> 2402 (best, non-manifold 0)
+    candidate EXACT non-manifold 0
+    candidate MANIFOLD non-manifold 0
+    candidate FLOAT non-manifold 0
+  bool UNION      sleeve_bump_2          EXACT    vol 2402 -> 2405 (best, non-manifold 0)
+  bool UNION      hub                    EXACT    vol 1267 -> 1792
+  bool DIFFERENCE hub_holes              EXACT    vol 1792 -> 1648
+    candidate EXACT non-manifold 0
+    candidate MANIFOLD non-manifold 0
+    candidate FLOAT non-manifold 28
+  bool UNION      arm_in_add_3           EXACT    vol 6212 -> 7088 (best, non-manifold 0)
+    candidate EXACT non-manifold 19
+    candidate MANIFOLD non-manifold 0
+    candidate FLOAT non-manifold 51
+  bool DIFFERENCE arm_in_cut_3           MANIFOLD vol 7088 -> 6816 (best, non-manifold 0)
+    candidate EXACT non-manifold 0
+    candidate MANIFOLD non-manifold 0
+    candidate FLOAT non-manifold 58
+  bool UNION      arm_out_add_3          EXACT    vol 11890 -> 16822 (best, non-manifold 0)
+    candidate EXACT non-manifold 0
+    candidate MANIFOLD non-manifold 0
+    candidate FLOAT non-manifold 27
+  bool DIFFERENCE arm_out_cut_3          EXACT    vol 16822 -> 14261 (best, non-manifold 0)
+    candidate EXACT non-manifold 0
+    candidate MANIFOLD non-manifold 0
+    candidate FLOAT non-manifold 0
+  bool DIFFERENCE sleeve_bore_3          EXACT    vol 7152 -> 3105 (best, non-manifold 0)
+    candidate EXACT non-manifold 0
+    candidate MANIFOLD non-manifold 0
+    candidate FLOAT non-manifold 133
+  bool DIFFERENCE sleeve_cut_3           EXACT    vol 3105 -> 2402 (best, non-manifold 0)
+    candidate EXACT non-manifold 8
+    candidate MANIFOLD non-manifold 0
+    candidate FLOAT non-manifold 0
+  bool UNION      sleeve_bump_3          MANIFOLD vol 2402 -> 2405 (best, non-manifold 0)
+  bool UNION      hub                    EXACT    vol 1267 -> 1792
+  bool DIFFERENCE hub_holes              EXACT    vol 1792 -> 1648
+    candidate EXACT non-manifold 0
+    candidate MANIFOLD non-manifold 0
+    candidate FLOAT non-manifold 14
+  bool UNION      arm_in_add_4           EXACT    vol 6212 -> 7088 (best, non-manifold 0)
+    candidate EXACT non-manifold 0
+    candidate MANIFOLD non-manifold 0
+    candidate FLOAT non-manifold 52
+  bool DIFFERENCE arm_in_cut_4           EXACT    vol 7088 -> 6816 (best, non-manifold 0)
+    candidate EXACT non-manifold 0
+    candidate MANIFOLD non-manifold 0
+    candidate FLOAT non-manifold 49
+  bool UNION      arm_out_add_4          EXACT    vol 11890 -> 16822 (best, non-manifold 0)
+    candidate EXACT non-manifold 83
+    candidate MANIFOLD non-manifold 0
+    candidate FLOAT non-manifold 25
+  bool DIFFERENCE arm_out_cut_4          MANIFOLD vol 16822 -> 14202 (best, non-manifold 0)
+    candidate EXACT non-manifold 0
+    candidate MANIFOLD non-manifold 0
+    candidate FLOAT non-manifold 0
+  bool DIFFERENCE sleeve_bore_4          EXACT    vol 7152 -> 3105 (best, non-manifold 0)
+    candidate EXACT non-manifold 0
+    candidate MANIFOLD non-manifold 0
+    candidate FLOAT non-manifold 131
+  bool DIFFERENCE sleeve_cut_4           EXACT    vol 3105 -> 2402 (best, non-manifold 0)
+    candidate EXACT non-manifold 8
+    candidate MANIFOLD non-manifold 0
+    candidate FLOAT non-manifold 0
+  bool UNION      sleeve_bump_4          MANIFOLD vol 2402 -> 2405 (best, non-manifold 0)
+  bool UNION      hub                    EXACT    vol 1267 -> 1792
+  bool DIFFERENCE hub_holes              EXACT    vol 1792 -> 1648
+OK   arms_props
+OK   folded_state
+  bool UNION      stand_Right            EXACT    vol 14383 -> 37131
+  bool DIFFERENCE stand_clip_Right       EXACT    vol 37131 -> 32204
+  bool UNION      stand_Left             EXACT    vol 14383 -> 37131
+  bool DIFFERENCE stand_clip_Left        EXACT    vol 37131 -> 32204
+OK   stands
+  bool UNION      guard_1                EXACT    vol 7640 -> 13595
+  bool DIFFERENCE guard_clip_1           EXACT    vol 13595 -> 11132
+  bool UNION      guard_2                EXACT    vol 7640 -> 13595
+  bool DIFFERENCE guard_clip_2           EXACT    vol 13595 -> 11132
+  bool UNION      guard_3                EXACT    vol 7640 -> 13595
+  bool DIFFERENCE guard_clip_3           EXACT    vol 13595 -> 11132
+  bool UNION      guard_4                EXACT    vol 7640 -> 13595
+  bool DIFFERENCE guard_clip_4           EXACT    vol 13595 -> 11132
+OK   guards
+  bool DIFFERENCE cam_flange             EXACT    vol 9290 -> 9185
+  bool DIFFERENCE cam_ring               EXACT    vol 9290 -> 9185
+  bool DIFFERENCE servo_br               EXACT    vol 2451 -> 1666
+  bool UNION      yoke                   EXACT    vol 1013 -> 2536
+  bool DIFFERENCE yoke_holes             EXACT    vol 2536 -> 2398
+  bool DIFFERENCE ball_Front             EXACT    vol 2316 -> 2206
+  bool DIFFERENCE ball_Rear              EXACT    vol 2316 -> 2264
+OK   camera
+OK   scene
+layout rows {0: 6, 1: 9, 2: 18, 4: 18, 3: 11, 5: 31}
+OK   layout
+PART P01_Upper_Hatch                    size [211.9, 211.1, 99.4]   vol  153.1 cm3  non-manifold edges 0
+PART P02_Lower_Hatch                    size [214.0, 213.5, 102.0]  vol  146.0 cm3  non-manifold edges 0
+PART P03_LockA_Magnet_Tab_Front         size [13.0, 5.6, 23.8]      vol    0.8 cm3  non-manifold edges 0
+PART P03_LockA_Magnet_Tab_Rear          size [13.0, 5.6, 23.8]      vol    0.8 cm3  non-manifold edges 0
+PART P04_LockB_Flip_Lever_Right         size [7.7, 15.0, 25.4]      vol    1.2 cm3  non-manifold edges 0
+PART P04_LockB_Flip_Lever_Left          size [7.7, 15.0, 25.4]      vol    1.2 cm3  non-manifold edges 0
+PART P10_Screen_Retainer                size [62.0, 23.4, 47.6]     vol    6.2 cm3  non-manifold edges 0
+PART P11_ToF_Retainer_ToF1_front_left   size [34.0, 13.5, 12.0]     vol    0.6 cm3  non-manifold edges 0
+PART P11_ToF_Retainer_ToF2_front_right  size [34.0, 13.5, 12.0]     vol    0.6 cm3  non-manifold edges 0
+PART P11_ToF_Retainer_ToF3_left         size [4.6, 35.0, 11.7]      vol    0.6 cm3  non-manifold edges 0
+PART P11_ToF_Retainer_ToF4_right        size [4.6, 35.0, 11.7]      vol    0.6 cm3  non-manifold edges 0
+PART P11_ToF_Retainer_ToF5_rear         size [35.0, 4.6, 11.7]      vol    0.6 cm3  non-manifold edges 0
+PART P11_ToF_Retainer_ToF6_top          size [35.0, 12.0, 1.6]      vol    0.6 cm3  non-manifold edges 0
+PART P05_Deck1_Flight                   size [156.0, 156.0, 3.0]    vol   44.4 cm3  non-manifold edges 0
+PART P06_Deck2_Power                    size [180.0, 180.0, 3.0]    vol   59.2 cm3  non-manifold edges 0
+PART P07A_Arm_Inner_1                   size [44.2, 44.2, 12.0]     vol    6.8 cm3  non-manifold edges 0
+PART P07B_Arm_Outer_1                   size [75.8, 75.8, 12.0]     vol   14.3 cm3  non-manifold edges 0
+PART P18_Arm_Lock_Sleeve_1              size [28.1, 28.1, 18.3]     vol    2.4 cm3  non-manifold edges 0
+PART P12_Prop_Hub_1                     size [26.0, 26.0, 5.0]      vol    1.6 cm3  non-manifold edges 0
+PART P07A_Arm_Inner_2                   size [44.2, 44.2, 12.0]     vol    6.8 cm3  non-manifold edges 0
+PART P07B_Arm_Outer_2                   size [75.8, 75.8, 12.0]     vol   14.3 cm3  non-manifold edges 0
+PART P18_Arm_Lock_Sleeve_2              size [28.1, 28.1, 18.3]     vol    2.4 cm3  non-manifold edges 0
+PART P12_Prop_Hub_2                     size [26.0, 26.0, 5.0]      vol    1.6 cm3  non-manifold edges 0
+PART P07A_Arm_Inner_3                   size [44.2, 44.2, 12.0]     vol    6.8 cm3  non-manifold edges 0
+PART P07B_Arm_Outer_3                   size [75.8, 75.8, 12.0]     vol   14.3 cm3  non-manifold edges 0
+PART P18_Arm_Lock_Sleeve_3              size [28.1, 28.1, 18.3]     vol    2.4 cm3  non-manifold edges 0
+PART P12_Prop_Hub_3                     size [26.0, 26.0, 5.0]      vol    1.6 cm3  non-manifold edges 0
+PART P07A_Arm_Inner_4                   size [44.2, 44.2, 12.0]     vol    6.8 cm3  non-manifold edges 0
+PART P07B_Arm_Outer_4                   size [75.8, 75.8, 12.0]     vol   14.2 cm3  non-manifold edges 0
+PART P18_Arm_Lock_Sleeve_4              size [28.1, 28.1, 18.3]     vol    2.4 cm3  non-manifold edges 0
+PART P12_Prop_Hub_4                     size [26.0, 26.0, 5.0]      vol    1.6 cm3  non-manifold edges 0
+PART P08_Landing_Stand_Right            size [32.1, 228.0, 179.9]   vol   32.2 cm3  non-manifold edges 0
+PART P08_Landing_Stand_Left             size [32.1, 228.0, 179.9]   vol   32.2 cm3  non-manifold edges 0
+PART P09_Prop_Guard_1                   size [140.4, 140.4, 44.0]   vol   11.1 cm3  non-manifold edges 0
+PART P09_Prop_Guard_2                   size [140.4, 140.4, 44.0]   vol   11.1 cm3  non-manifold edges 0
+PART P09_Prop_Guard_3                   size [140.4, 140.4, 44.0]   vol   11.1 cm3  non-manifold edges 0
+PART P09_Prop_Guard_4                   size [140.4, 140.4, 44.0]   vol   11.1 cm3  non-manifold edges 0
+PART P13_Camera_Outer_Flange            size [68.0, 68.0, 7.8]      vol    9.2 cm3  non-manifold edges 0
+PART P14_Camera_Inner_Ring              size [68.0, 68.0, 7.9]      vol    9.2 cm3  non-manifold edges 0
+PART P15_Yaw_Servo_Bracket              size [62.0, 16.0, 2.5]      vol    1.7 cm3  non-manifold edges 0
+PART P16_Camera_Yoke                    size [43.0, 20.0, 25.0]     vol    2.4 cm3  non-manifold edges 0
+PART P17_Camera_Ball_Front              size [31.9, 15.4, 32.0]     vol    2.2 cm3  non-manifold edges 0
+PART P17_Camera_Ball_Rear               size [31.9, 15.7, 32.0]     vol    2.3 cm3  non-manifold edges 0
+MASS printed 597 g, total estimate 1059 g, centre of gravity (x, y, z) = (0.0, -2.2, 4.6) mm
+OK   checks_stl
+views: centre (1305, -484, -16) size 3130
+OK   viewports
+saved blend; BUILD FINISHED

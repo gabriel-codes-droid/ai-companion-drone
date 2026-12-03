@@ -1,0 +1,604 @@
+[
+ {
+  "part": "P01_Upper_Hatch",
+  "id": "P01",
+  "name": "Upper hatch",
+  "qty": "1",
+  "size_mm": [
+   211.9,
+   211.1,
+   99.4
+  ],
+  "solid_volume_cm3": 153.1,
+  "non_manifold_edges": 0,
+  "note": "Print rim-down (dome up), 4 walls, 15% gyroid"
+ },
+ {
+  "part": "P02_Lower_Hatch",
+  "id": "P02",
+  "name": "Lower hatch",
+  "qty": "1",
+  "size_mm": [
+   214.0,
+   213.5,
+   102.0
+  ],
+  "solid_volume_cm3": 146.0,
+  "non_manifold_edges": 0,
+  "note": "Print rim-down (dome up); tree supports only under the 4 deck ledges"
+ },
+ {
+  "part": "P03_LockA_Magnet_Tab_Front",
+  "id": "P03",
+  "name": "Lock A magnetic tab",
+  "qty": "2",
+  "size_mm": [
+   13.0,
+   5.6,
+   23.8
+  ],
+  "solid_volume_cm3": 0.8,
+  "non_manifold_edges": 0,
+  "note": "Print flat, outer face down; 100% infill"
+ },
+ {
+  "part": "P03_LockA_Magnet_Tab_Rear",
+  "id": "P03",
+  "name": "Lock A magnetic tab",
+  "qty": "2",
+  "size_mm": [
+   13.0,
+   5.6,
+   23.8
+  ],
+  "solid_volume_cm3": 0.8,
+  "non_manifold_edges": 0,
+  "note": "Print flat, outer face down; 100% infill"
+ },
+ {
+  "part": "P04_LockB_Flip_Lever_Right",
+  "id": "P04",
+  "name": "Lock B flip-clip lever",
+  "qty": "2",
+  "size_mm": [
+   7.7,
+   15.0,
+   25.4
+  ],
+  "solid_volume_cm3": 1.2,
+  "non_manifold_edges": 0,
+  "note": "Print on its side (hinge axis vertical); PETG preferred"
+ },
+ {
+  "part": "P04_LockB_Flip_Lever_Left",
+  "id": "P04",
+  "name": "Lock B flip-clip lever",
+  "qty": "2",
+  "size_mm": [
+   7.7,
+   15.0,
+   25.4
+  ],
+  "solid_volume_cm3": 1.2,
+  "non_manifold_edges": 0,
+  "note": "Print on its side (hinge axis vertical); PETG preferred"
+ },
+ {
+  "part": "P10_Screen_Retainer",
+  "id": "P10",
+  "name": "Screen retainer plate",
+  "qty": "1",
+  "size_mm": [
+   62.0,
+   23.4,
+   47.6
+  ],
+  "solid_volume_cm3": 6.2,
+  "non_manifold_edges": 0,
+  "note": "2x M2x6 self-tapping screws"
+ },
+ {
+  "part": "P11_ToF_Retainer_ToF1_front_left",
+  "id": "P11",
+  "name": "ToF sensor retainer",
+  "qty": "6",
+  "size_mm": [
+   34.0,
+   13.5,
+   12.0
+  ],
+  "solid_volume_cm3": 0.6,
+  "non_manifold_edges": 0,
+  "note": "2x M2x6 self-tapping screws each"
+ },
+ {
+  "part": "P11_ToF_Retainer_ToF2_front_right",
+  "id": "P11",
+  "name": "ToF sensor retainer",
+  "qty": "6",
+  "size_mm": [
+   34.0,
+   13.5,
+   12.0
+  ],
+  "solid_volume_cm3": 0.6,
+  "non_manifold_edges": 0,
+  "note": "2x M2x6 self-tapping screws each"
+ },
+ {
+  "part": "P11_ToF_Retainer_ToF3_left",
+  "id": "P11",
+  "name": "ToF sensor retainer",
+  "qty": "6",
+  "size_mm": [
+   4.6,
+   35.0,
+   11.7
+  ],
+  "solid_volume_cm3": 0.6,
+  "non_manifold_edges": 0,
+  "note": "2x M2x6 self-tapping screws each"
+ },
+ {
+  "part": "P11_ToF_Retainer_ToF4_right",
+  "id": "P11",
+  "name": "ToF sensor retainer",
+  "qty": "6",
+  "size_mm": [
+   4.6,
+   35.0,
+   11.7
+  ],
+  "solid_volume_cm3": 0.6,
+  "non_manifold_edges": 0,
+  "note": "2x M2x6 self-tapping screws each"
+ },
+ {
+  "part": "P11_ToF_Retainer_ToF5_rear",
+  "id": "P11",
+  "name": "ToF sensor retainer",
+  "qty": "6",
+  "size_mm": [
+   35.0,
+   4.6,
+   11.7
+  ],
+  "solid_volume_cm3": 0.6,
+  "non_manifold_edges": 0,
+  "note": "2x M2x6 self-tapping screws each"
+ },
+ {
+  "part": "P11_ToF_Retainer_ToF6_top",
+  "id": "P11",
+  "name": "ToF sensor retainer",
+  "qty": "6",
+  "size_mm": [
+   35.0,
+   12.0,
+   1.6
+  ],
+  "solid_volume_cm3": 0.6,
+  "non_manifold_edges": 0,
+  "note": "2x M2x6 self-tapping screws each"
+ },
+ {
+  "part": "P05_Deck1_Flight",
+  "id": "P05",
+  "name": "Deck 1 flight deck (arms, FC stack, hub board)",
+  "qty": "1",
+  "size_mm": [
+   156.0,
+   156.0,
+   3.0
+  ],
+  "solid_volume_cm3": 44.4,
+  "non_manifold_edges": 0,
+  "note": "Print flat, 4 perimeters, 30% infill"
+ },
+ {
+  "part": "P06_Deck2_Power",
+  "id": "P06",
+  "name": "Deck 2 power deck (battery, compute)",
+  "qty": "1",
+  "size_mm": [
+   180.0,
+   180.0,
+   3.0
+  ],
+  "solid_volume_cm3": 59.2,
+  "non_manifold_edges": 0,
+  "note": "Print flat, 4 perimeters, 30% infill"
+ },
+ {
+  "part": "P07A_Arm_Inner_1",
+  "id": "P07A",
+  "name": "Arm inner (fixed, hinge fork)",
+  "qty": "4",
+  "size_mm": [
+   44.2,
+   44.2,
+   12.0
+  ],
+  "solid_volume_cm3": 6.8,
+  "non_manifold_edges": 0,
+  "note": "Print on its side (fork cheeks vertical), PETG/PLA+, 6 perimeters, 40% infill"
+ },
+ {
+  "part": "P07B_Arm_Outer_1",
+  "id": "P07B",
+  "name": "Arm outer (folding, motor mount)",
+  "qty": "4",
+  "size_mm": [
+   75.8,
+   75.8,
+   12.0
+  ],
+  "solid_volume_cm3": 14.3,
+  "non_manifold_edges": 0,
+  "note": "Print bottom-down, PETG/PLA+, 6 perimeters, 40% infill"
+ },
+ {
+  "part": "P18_Arm_Lock_Sleeve_1",
+  "id": "P18",
+  "name": "Arm lock sleeve (snap detent)",
+  "qty": "4",
+  "size_mm": [
+   28.1,
+   28.1,
+   18.3
+  ],
+  "solid_volume_cm3": 2.4,
+  "non_manifold_edges": 0,
+  "note": "Print standing on its end (bore vertical), PETG, 100% infill. Slide onto the outer arm BEFORE bolting the hinge"
+ },
+ {
+  "part": "P12_Prop_Hub_1",
+  "id": "P12",
+  "name": "Folding prop hub (blades hinge on M2 bolts)",
+  "qty": "4",
+  "size_mm": [
+   26.0,
+   26.0,
+   5.0
+  ],
+  "solid_volume_cm3": 1.6,
+  "non_manifold_edges": 0,
+  "note": "Prefer a bought 5in folding prop set; if printed use PETG/nylon"
+ },
+ {
+  "part": "P07A_Arm_Inner_2",
+  "id": "P07A",
+  "name": "Arm inner (fixed, hinge fork)",
+  "qty": "4",
+  "size_mm": [
+   44.2,
+   44.2,
+   12.0
+  ],
+  "solid_volume_cm3": 6.8,
+  "non_manifold_edges": 0,
+  "note": "Print on its side (fork cheeks vertical), PETG/PLA+, 6 perimeters, 40% infill"
+ },
+ {
+  "part": "P07B_Arm_Outer_2",
+  "id": "P07B",
+  "name": "Arm outer (folding, motor mount)",
+  "qty": "4",
+  "size_mm": [
+   75.8,
+   75.8,
+   12.0
+  ],
+  "solid_volume_cm3": 14.3,
+  "non_manifold_edges": 0,
+  "note": "Print bottom-down, PETG/PLA+, 6 perimeters, 40% infill"
+ },
+ {
+  "part": "P18_Arm_Lock_Sleeve_2",
+  "id": "P18",
+  "name": "Arm lock sleeve (snap detent)",
+  "qty": "4",
+  "size_mm": [
+   28.1,
+   28.1,
+   18.3
+  ],
+  "solid_volume_cm3": 2.4,
+  "non_manifold_edges": 0,
+  "note": "Print standing on its end (bore vertical), PETG, 100% infill. Slide onto the outer arm BEFORE bolting the hinge"
+ },
+ {
+  "part": "P12_Prop_Hub_2",
+  "id": "P12",
+  "name": "Folding prop hub (blades hinge on M2 bolts)",
+  "qty": "4",
+  "size_mm": [
+   26.0,
+   26.0,
+   5.0
+  ],
+  "solid_volume_cm3": 1.6,
+  "non_manifold_edges": 0,
+  "note": "Prefer a bought 5in folding prop set; if printed use PETG/nylon"
+ },
+ {
+  "part": "P07A_Arm_Inner_3",
+  "id": "P07A",
+  "name": "Arm inner (fixed, hinge fork)",
+  "qty": "4",
+  "size_mm": [
+   44.2,
+   44.2,
+   12.0
+  ],
+  "solid_volume_cm3": 6.8,
+  "non_manifold_edges": 0,
+  "note": "Print on its side (fork cheeks vertical), PETG/PLA+, 6 perimeters, 40% infill"
+ },
+ {
+  "part": "P07B_Arm_Outer_3",
+  "id": "P07B",
+  "name": "Arm outer (folding, motor mount)",
+  "qty": "4",
+  "size_mm": [
+   75.8,
+   75.8,
+   12.0
+  ],
+  "solid_volume_cm3": 14.3,
+  "non_manifold_edges": 0,
+  "note": "Print bottom-down, PETG/PLA+, 6 perimeters, 40% infill"
+ },
+ {
+  "part": "P18_Arm_Lock_Sleeve_3",
+  "id": "P18",
+  "name": "Arm lock sleeve (snap detent)",
+  "qty": "4",
+  "size_mm": [
+   28.1,
+   28.1,
+   18.3
+  ],
+  "solid_volume_cm3": 2.4,
+  "non_manifold_edges": 0,
+  "note": "Print standing on its end (bore vertical), PETG, 100% infill. Slide onto the outer arm BEFORE bolting the hinge"
+ },
+ {
+  "part": "P12_Prop_Hub_3",
+  "id": "P12",
+  "name": "Folding prop hub (blades hinge on M2 bolts)",
+  "qty": "4",
+  "size_mm": [
+   26.0,
+   26.0,
+   5.0
+  ],
+  "solid_volume_cm3": 1.6,
+  "non_manifold_edges": 0,
+  "note": "Prefer a bought 5in folding prop set; if printed use PETG/nylon"
+ },
+ {
+  "part": "P07A_Arm_Inner_4",
+  "id": "P07A",
+  "name": "Arm inner (fixed, hinge fork)",
+  "qty": "4",
+  "size_mm": [
+   44.2,
+   44.2,
+   12.0
+  ],
+  "solid_volume_cm3": 6.8,
+  "non_manifold_edges": 0,
+  "note": "Print on its side (fork cheeks vertical), PETG/PLA+, 6 perimeters, 40% infill"
+ },
+ {
+  "part": "P07B_Arm_Outer_4",
+  "id": "P07B",
+  "name": "Arm outer (folding, motor mount)",
+  "qty": "4",
+  "size_mm": [
+   75.8,
+   75.8,
+   12.0
+  ],
+  "solid_volume_cm3": 14.2,
+  "non_manifold_edges": 0,
+  "note": "Print bottom-down, PETG/PLA+, 6 perimeters, 40% infill"
+ },
+ {
+  "part": "P18_Arm_Lock_Sleeve_4",
+  "id": "P18",
+  "name": "Arm lock sleeve (snap detent)",
+  "qty": "4",
+  "size_mm": [
+   28.1,
+   28.1,
+   18.3
+  ],
+  "solid_volume_cm3": 2.4,
+  "non_manifold_edges": 0,
+  "note": "Print standing on its end (bore vertical), PETG, 100% infill. Slide onto the outer arm BEFORE bolting the hinge"
+ },
+ {
+  "part": "P12_Prop_Hub_4",
+  "id": "P12",
+  "name": "Folding prop hub (blades hinge on M2 bolts)",
+  "qty": "4",
+  "size_mm": [
+   26.0,
+   26.0,
+   5.0
+  ],
+  "solid_volume_cm3": 1.6,
+  "non_manifold_edges": 0,
+  "note": "Prefer a bought 5in folding prop set; if printed use PETG/nylon"
+ },
+ {
+  "part": "P08_Landing_Stand_Right",
+  "id": "P08",
+  "name": "Landing stand right (snap-on, detachable)",
+  "qty": "1",
+  "size_mm": [
+   32.1,
+   228.0,
+   179.9
+  ],
+  "solid_volume_cm3": 32.2,
+  "non_manifold_edges": 0,
+  "note": "Print on its side with tree supports; PETG for snap flex"
+ },
+ {
+  "part": "P08_Landing_Stand_Left",
+  "id": "P08",
+  "name": "Landing stand left (snap-on, detachable)",
+  "qty": "1",
+  "size_mm": [
+   32.1,
+   228.0,
+   179.9
+  ],
+  "solid_volume_cm3": 32.2,
+  "non_manifold_edges": 0,
+  "note": "Print on its side with tree supports; PETG for snap flex"
+ },
+ {
+  "part": "P09_Prop_Guard_1",
+  "id": "P09",
+  "name": "Prop guard (snap-on)",
+  "qty": "4",
+  "size_mm": [
+   140.4,
+   140.4,
+   44.0
+  ],
+  "solid_volume_cm3": 11.1,
+  "non_manifold_edges": 0,
+  "note": "PETG. Print ring-down with tree supports under the struts. Unclip before opening the upper hatch"
+ },
+ {
+  "part": "P09_Prop_Guard_2",
+  "id": "P09",
+  "name": "Prop guard (snap-on)",
+  "qty": "4",
+  "size_mm": [
+   140.4,
+   140.4,
+   44.0
+  ],
+  "solid_volume_cm3": 11.1,
+  "non_manifold_edges": 0,
+  "note": "PETG. Print ring-down with tree supports under the struts. Unclip before opening the upper hatch"
+ },
+ {
+  "part": "P09_Prop_Guard_3",
+  "id": "P09",
+  "name": "Prop guard (snap-on)",
+  "qty": "4",
+  "size_mm": [
+   140.4,
+   140.4,
+   44.0
+  ],
+  "solid_volume_cm3": 11.1,
+  "non_manifold_edges": 0,
+  "note": "PETG. Print ring-down with tree supports under the struts. Unclip before opening the upper hatch"
+ },
+ {
+  "part": "P09_Prop_Guard_4",
+  "id": "P09",
+  "name": "Prop guard (snap-on)",
+  "qty": "4",
+  "size_mm": [
+   140.4,
+   140.4,
+   44.0
+  ],
+  "solid_volume_cm3": 11.1,
+  "non_manifold_edges": 0,
+  "note": "PETG. Print ring-down with tree supports under the struts. Unclip before opening the upper hatch"
+ },
+ {
+  "part": "P13_Camera_Outer_Flange",
+  "id": "P13",
+  "name": "Camera outer flange",
+  "qty": "1",
+  "size_mm": [
+   68.0,
+   68.0,
+   7.8
+  ],
+  "solid_volume_cm3": 9.2,
+  "non_manifold_edges": 0,
+  "note": "Print curved face up"
+ },
+ {
+  "part": "P14_Camera_Inner_Ring",
+  "id": "P14",
+  "name": "Camera inner clamp ring",
+  "qty": "1",
+  "size_mm": [
+   68.0,
+   68.0,
+   7.9
+  ],
+  "solid_volume_cm3": 9.2,
+  "non_manifold_edges": 0,
+  "note": "4x M2.5 x 12 + nuts clamp flange, shell and ring"
+ },
+ {
+  "part": "P15_Yaw_Servo_Bracket",
+  "id": "P15",
+  "name": "Yaw servo bracket",
+  "qty": "1",
+  "size_mm": [
+   62.0,
+   16.0,
+   2.5
+  ],
+  "solid_volume_cm3": 1.7,
+  "non_manifold_edges": 0,
+  "note": "Bolts through the ring holes at 0/180 deg"
+ },
+ {
+  "part": "P16_Camera_Yoke",
+  "id": "P16",
+  "name": "Camera yoke",
+  "qty": "1",
+  "size_mm": [
+   43.0,
+   20.0,
+   25.0
+  ],
+  "solid_volume_cm3": 2.4,
+  "non_manifold_edges": 0,
+  "note": "Print bridge-down"
+ },
+ {
+  "part": "P17_Camera_Ball_Front",
+  "id": "P17",
+  "name": "Camera ball half front",
+  "qty": "1",
+  "size_mm": [
+   31.9,
+   15.4,
+   32.0
+  ],
+  "solid_volume_cm3": 2.2,
+  "non_manifold_edges": 0,
+  "note": "Print rim-down; glue halves after fitting camera"
+ },
+ {
+  "part": "P17_Camera_Ball_Rear",
+  "id": "P17",
+  "name": "Camera ball half rear",
+  "qty": "1",
+  "size_mm": [
+   31.9,
+   15.7,
+   32.0
+  ],
+  "solid_volume_cm3": 2.3,
+  "non_manifold_edges": 0,
+  "note": "Print rim-down; glue halves after fitting camera"
+ }
+]

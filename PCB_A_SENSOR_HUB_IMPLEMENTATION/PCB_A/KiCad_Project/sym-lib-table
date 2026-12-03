@@ -1,0 +1,1 @@
+(sym_lib_table (lib (name "SensorHub") (type "KiCad") (uri "${KIPRJMOD}/Libraries/SensorHub.kicad_sym") (options "") (descr "PCB-A project schematic symbols")))

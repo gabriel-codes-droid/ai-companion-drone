@@ -1,0 +1,37 @@
+STATIC PCB CONNECTIVITY REPORT — PCB-A A1.1
+
+Method
+- Parsed the KiCad PCB S-expression source.
+- Built geometric copper connectivity from pad shapes, track segments and vias.
+- Applied the three declared zone polygons as conductive regions for the purpose of the connectivity estimate.
+- Checked each named net for one connected component containing all assigned pads.
+
+Result
+GND: 1 component, 27 assigned pads
++3V3_LOGIC: 1 component, 7 assigned pads
++5V_RAW: 1 component, 2 assigned pads
++5V_FUSED: 1 component, 2 assigned pads
++5V_SENSOR: 1 component, 8 assigned pads
+HOST_SDA: 1 component, 3 assigned pads
+HOST_SCL: 1 component, 3 assigned pads
+RESET_N: 1 component, 3 assigned pads
+S0_SDA: 1 component, 2 assigned pads
+S0_SCL: 1 component, 2 assigned pads
+S1_SDA: 1 component, 2 assigned pads
+S1_SCL: 1 component, 2 assigned pads
+S2_SDA: 1 component, 2 assigned pads
+S2_SCL: 1 component, 2 assigned pads
+S3_SDA: 1 component, 2 assigned pads
+S3_SCL: 1 component, 2 assigned pads
+S4_SDA: 1 component, 2 assigned pads
+S4_SCL: 1 component, 2 assigned pads
+S5_SDA: 1 component, 2 assigned pads
+S5_SCL: 1 component, 2 assigned pads
+
+Caveat
+This is not a native KiCad DRC result. The zone geometry was assumed conductive; actual zone refill may reveal islands, clearances, or unconnected pads. KiCad 10 DRC with --refill-zones --save-board --schematic-parity remains mandatory.
+
+Additional copper-spacing estimate
+- The generated project minimum copper clearance is set to 0.15 mm.
+- A simplified Shapely geometry screen of different-net tracks and pads reports a minimum estimated copper gap of 0.154 mm and no estimated pair below 0.15 mm.
+- This screen is not KiCad DRC; it approximates pad geometry and does not model all zone-fill/thermal/keepout rules.

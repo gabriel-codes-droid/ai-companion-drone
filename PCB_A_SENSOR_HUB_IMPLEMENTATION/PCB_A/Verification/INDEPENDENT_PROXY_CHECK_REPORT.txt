@@ -1,0 +1,12 @@
+INDEPENDENT PROXY CHECK - NOT A KICAD DRC/ERC RESULT
+
+== copper proximity ==
+130 pads 603 segs 49 vias
+0 copper gap issues (<0.15mm), shorts=gap<=0
+
+== connectivity, zones ignored ==
+unconnected-(J13-Pin_6-Pad6) pads=  1 groups=1 
+nets not fully connected: 0
+
+== parity ==
+pins checked 126 parity errors 0

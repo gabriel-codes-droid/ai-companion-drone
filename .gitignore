@@ -1,0 +1,25 @@
+# KiCad local / backup files
+*.kicad_prl
+*-backups/
+*.r5_backup
+*.bak
+fp-info-cache
+_autosave-*
+*.lck
+# Blender autosaves
+*.blend1
+*.blend2
+# Python
+__pycache__/
+*.pyc
+# leftover check files
+_rows_check.jpg
+old_done.txt
+prev_done.txt
+*_done.txt
+# OS
+Thumbs.db
+desktop.ini
+.DS_Store
+# KiCad local history (its own git store)
+.history/

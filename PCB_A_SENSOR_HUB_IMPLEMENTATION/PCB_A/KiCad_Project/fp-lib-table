@@ -1,0 +1,1 @@
+(fp_lib_table (lib (name "PCB_A")(type "KiCad")(uri "${KIPRJMOD}/Libraries/PCB_A.pretty")(options "")(descr "Project PCB-A footprints")))

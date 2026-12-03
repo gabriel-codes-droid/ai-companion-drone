@@ -1,0 +1,26 @@
+PCB-A validation status — source revision A1.1
+
+Completed in this revision
+- Replaced the former placeholder sheet with a full KiCad S-expression schematic containing all 23 electrical component instances, 9 embedded project symbols, 79 local net labels and 47 explicit no-connect markers.
+- Matched all 23 schematic component references and footprint fields to the corresponding PCB footprints.
+- Added copper routing for R1 HOST_SDA and R2 HOST_SCL pull-ups, joining the existing TCA9548A upstream nets.
+- Added R3 RESET_N pull-up routing to the existing reset net.
+- Added +5V_RAW input routing from J14 pin 1 to F1 pin 2 (F1 pin 1 is the fused output).
+- Generated a complete 126-pad PCB pad/net assignment CSV.
+- Static geometry-based connectivity check finds one connected component for every named PCB net when the three copper-zone polygons are treated as conductive regions. This is an analytical check, not KiCad DRC.
+
+Not verified here
+- KiCad 10 native schematic parse/open.
+- KiCad ERC and PCB DRC, including schematic parity.
+- Native copper-zone refill and inspection of resulting filled polygons.
+- Native clearance/short-circuit/thermal relief/edge-cut checks. (A simplified geometry screen was run; see STATIC_CONNECTIVITY_REPORT.txt.)
+- 3D model export and visual inspection.
+- Manufacturing outputs (Gerbers, NC drill, Gerber job, STEP). These are intentionally not generated before native DRC passes.
+
+Important
+- The +3V3 host side and +5V sensor-carrier side are intentionally separated by the TCA9548A pass-gate level translator. TI specifies the TCA9548A for 1.8/2.5/3.3/5V bus translation; each Pololu carrier's external I/O is pulled to VIN. See the TI TCA9548A datasheet and Pololu product 3419 connection notes.
+- Ground and +3V3/+5V_SENSOR plane connections depend on a successful KiCad zone refill. The static connectivity analysis assumes the zone polygons will fill as configured.
+- This revision is an updated engineering source, not a fabrication release.
+- Corrected the series power path pad polarities: F1 pad 2 is +5V_RAW, F1 pad 1 is +5V_FUSED; D1 pad 2 is the SS34 anode on +5V_FUSED and D1 pad 1 is the cathode on +5V_SENSOR. Added a cathode stripe marker to the D_SMA footprint.
+- Re-routed the S3_SCL transition to remove a close approach to S3_SDA; project minimum clearance is 0.15 mm. Simplified geometry screen: estimated minimum 0.154 mm, no pairs below 0.15 mm. Native DRC still required.
+- Independent pin-level schematic/PCB parity script checked all 126 electrical pins: 0 net-label/NC mismatches against the PCB pad-net assignments. Run `python Static_Parity_Check.py` from this folder (or `python .\Static_Parity_Check.py` in PowerShell).

@@ -1,0 +1,110 @@
+[
+ {
+  "id": "H01",
+  "name": "Neodymium disc magnet 6x2 mm",
+  "qty": "4",
+  "note": "Glue with CA; check polarity before gluing"
+ },
+ {
+  "id": "H02",
+  "name": "Hinge pin, 1.75 mm filament x 13 mm",
+  "qty": "2",
+  "note": "Cut from PLA/PETG filament"
+ },
+ {
+  "id": "H01",
+  "name": "Neodymium disc magnet 6x2 mm",
+  "qty": "4",
+  "note": "Glue with CA; check polarity before gluing"
+ },
+ {
+  "id": "H02",
+  "name": "Hinge pin, 1.75 mm filament x 13 mm",
+  "qty": "2",
+  "note": "Cut from PLA/PETG filament"
+ },
+ {
+  "id": "H03",
+  "name": "Hinge pin, 1.75 mm filament x 17.4 mm",
+  "qty": "2",
+  "note": ""
+ },
+ {
+  "id": "H03",
+  "name": "Hinge pin, 1.75 mm filament x 17.4 mm",
+  "qty": "2",
+  "note": ""
+ },
+ {
+  "id": "E01",
+  "name": "Display module ~2in (50x40x3.5 placeholder)",
+  "qty": "1",
+  "note": "Measure your module; pocket is 50.8x40.8x3.5, window 40x30"
+ },
+ {
+  "id": "E02",
+  "name": "Pololu 3419 VL53L8CX carrier",
+  "qty": "6",
+  "note": "Check sensor position on carrier vs window"
+ },
+ {
+  "id": "H04",
+  "name": "Standoff M3 x 40 F-F (deck 2 to deck 1)",
+  "qty": "4",
+  "note": ""
+ },
+ {
+  "id": "H05",
+  "name": "Standoff M3 x 25 M-F (deck 1 to hub board)",
+  "qty": "4",
+  "note": ""
+ },
+ {
+  "id": "E04",
+  "name": "PCB-A sensor hub (your board)",
+  "qty": "1",
+  "note": "Mounted at 45 deg; verify hole positions vs model"
+ },
+ {
+  "id": "E05",
+  "name": "LiPo 3S ~1300 mAh (72x35x28)",
+  "qty": "1",
+  "note": "2x 20 mm velcro straps through deck slots"
+ },
+ {
+  "id": "E06",
+  "name": "Compute board (Pi Zero 2 W size placeholder)",
+  "qty": "1",
+  "note": "M2.5 x 5 standoffs"
+ },
+ {
+  "id": "H07",
+  "name": "M3 x 18 bolt + M3 nylon lock nut (arm hinge)",
+  "qty": "4",
+  "note": "Tighten until the arm swings with light friction and has no side play"
+ },
+ {
+  "id": "E07",
+  "name": "Brushless motor 2207 class, ~1700-1900 KV for quiet 4S (16x16 M3 mount)",
+  "qty": "4",
+  "note": ""
+ },
+ {
+  "id": "E08",
+  "name": "Folding prop blade, 5in low-pitch (2 per motor)",
+  "qty": "8",
+  "note": "Buy; do not print blades"
+ },
+ {
+  "id": "E09",
+  "name": "360 deg micro servo (SG90 size) or small gimbal motor",
+  "qty": "1",
+  "note": "True endless 360 needs a slip ring; otherwise limit to +/-180"
+ },
+ {
+  "id": "E10",
+  "name": "Small camera module (8.5 mm spy-cam size)",
+  "qty": "1",
+  "note": ""
+ }
+]

@@ -1,0 +1,13 @@
+RefDes,Qty,Manufacturer,MPN,Description,Package,Status
+U1,1,Texas Instruments,TCA9548APWR,TCA9548A 8-channel I2C switch,TSSOP-24 PW,Confirmed MPN; footprint needs KiCad library comparison
+"J1,J3,J5,J7,J9,J11",6,JST,BM09B-GHS-TBT(LF)(SN),9-way JST GH SMT header,1.25mm,Candidate land pattern; verify JST drawing
+"J2,J4,J6,J8,J10,J12",6,JST,BM04B-GHS-TBT(LF)(SN),4-way JST GH SMT header,1.25mm,Candidate land pattern; verify JST drawing
+J13,1,JST,BM06B-GHS-TBT(LF)(SN),6-way JST GH host connector,1.25mm,Candidate land pattern; verify JST drawing
+J14,1,JST,B2P-VH-B(LF)(SN),2-way VH power input,3.96mm,Footprint is provisional; verify land pattern and mating housing
+D1,1,Diodes Inc.,SS34,Schottky reverse-polarity protection 3A 40V,SMA,Pad 1 cathode / pad 2 anode assigned; verify supplier datasheet and thermal dissipation
+F1,1,Bourns,MF-MSMF200/16,"Resettable fuse, 2A hold",1812,Selected candidate; verify thermal derating
+"R1,R2",2,Yageo,RC0603FR-074K7L,4.7k 1% pullups,0603,Selected candidate
+R3,1,Yageo,RC0603FR-0710KL,10k 1% reset pullup,0603,Selected candidate
+C1,1,Murata,GRM188R71C104KA01D,100nF X7R 16V 10%,0603,Selected candidate
+C2,1,Murata,GRM188R71A105KA61D,1uF X7R 10V 10%,0603,Selected candidate
+C3,1,Panasonic,EEE-FK1A221P,220uF 10V low-ESR electrolytic,SMD 6.3x5.8,Candidate; verify exact land pattern and ESR/ripple rating
