@@ -4,6 +4,32 @@ A spherical indoor AI helper drone: a 200 mm two-part 3D-printed shell with a fa
 
 > Status: design stage. Nothing has been printed, fabricated or powered yet. Fits and tolerances come from the model and standard FDM / PCB practice.
 
+## Pictures
+
+### 3D model
+
+| Flying | Folded for storage |
+|---|---|
+| ![Drone flying, isometric](PCB_A_SENSOR_HUB_IMPLEMENTATION/PCB_A/KiCad_Project/Drone_Model/screenshots/CAD_views/01_flight_isometric_front_right.png) | ![Drone folded](PCB_A_SENSOR_HUB_IMPLEMENTATION/PCB_A/KiCad_Project/Drone_Model/screenshots/CAD_views/10_folded_isometric.png) |
+| ![Cutaway: decks and electronics inside](PCB_A_SENSOR_HUB_IMPLEMENTATION/PCB_A/KiCad_Project/Drone_Model/screenshots/CAD_views/13_cutaway_upper_hatch_removed.png) | ![Every printed part laid out](PCB_A_SENSOR_HUB_IMPLEMENTATION/PCB_A/KiCad_Project/Drone_Model/screenshots/CAD_views/15_exploded_all_parts_isometric.png) |
+
+Folding arm hinge: locked, unlocked, folding, folded.
+
+| | |
+|---|---|
+| ![Hinge locked](PCB_A_SENSOR_HUB_IMPLEMENTATION/PCB_A/KiCad_Project/Drone_Model/screenshots/08_hinge_1_locked_sleeve_on.png) | ![Sleeve slid out](PCB_A_SENSOR_HUB_IMPLEMENTATION/PCB_A/KiCad_Project/Drone_Model/screenshots/09_hinge_2_sleeve_slid_out_unlocked.png) |
+| ![Folding](PCB_A_SENSOR_HUB_IMPLEMENTATION/PCB_A/KiCad_Project/Drone_Model/screenshots/10_hinge_3_folding_45deg.png) | ![Folded](PCB_A_SENSOR_HUB_IMPLEMENTATION/PCB_A/KiCad_Project/Drone_Model/screenshots/11_hinge_4_folded_90deg.png) |
+
+### PCB-A sensor hub
+
+| 3D render (top) | Layout (copper + silkscreen) |
+|---|---|
+| ![PCB-A 3D render](docs/images/pcb_3d_top.png) | ![PCB-A layout](docs/images/pcb_layout.svg) |
+
+### Schematic
+
+![PCB-A schematic](docs/images/schematic.svg)
+
 ## Repository map
 
 | Path | What it is |
@@ -20,6 +46,7 @@ A spherical indoor AI helper drone: a 200 mm two-part 3D-printed shell with a fa
 | `.../Drone_Model/screenshots/` | Renders, CAD views and drawing images |
 | `.../KiCad_Project/build_drone.py` | Script that rebuilds the whole drone model from its dimensions |
 | `.../KiCad_Project/journal_shots.py`, `cad_views.py` | Scripts that render the screenshots |
+| `bom.csv` | Bill of materials: every part and tool with price, store and link (total $688.74) |
 | `AI_Companion_Drone_parts_and_prices.csv` | Every part and tool with a budget pick, price (USD) and where to buy; total about $607 |
 | `CHANGELOG.md` | Change history |
 
