@@ -1,0 +1,45 @@
+Category,Item,Recommended product,Qty,Unit price (USD),Line total (USD),Price status,Where to buy,Notes / cheaper option
+Flight electronics,Motors 2207 ~1800KV,iFlight XING-E Pro 2207 1800KV,4,20.49,81.96,Checked online 2026-12-03,https://www.racedayquads.com/products/iflight-xing-e-pro-2207-1800kv-motor,Low KV on 4S = quieter. Cheaper: generic 2207 1750-1800KV on AliExpress about $12 each
+Flight electronics,Flight controller + 4-in-1 ESC (30.5 mm stack),SpeedyBee F405 V4 55A stack,1,69.99,69.99,Checked online 2026-12-03,https://pyrodrone.com/products/speedybee-f405-v4-stack-w-55a-3-6s-bls-4in1-esc-30x30mm,Fits the 30.5 mm holes on Deck 1. Has Bluetooth setup from a phone
+Flight electronics,"Propellers 5 in, 2-blade, low pitch (quiet)","HQProp 5x3 2-blade, CW + CCW",4,3.00,12.00,Estimate (typical budget price),https://www.getfpv.com/hqprop-5x3-cw-propeller-2-blade-2-pack.html,"Price per 2-pack; buy 2 CW + 2 CCW packs (4 spare props). A 2-blade prop can be turned by hand to lie along the folded arm, so the printed folding hub P12 becomes optional"
+Flight electronics,LiPo battery 4S 1300 mAh XT60,CNHL G+ 4S 1300mAh 100C,1,19.99,19.99,Checked online 2026-12-03,https://chinahobbyline.com/products/cnhl-gplus-series-1300mah-14-8v-4s-100c-lipo-battery-with-xt60-plug,"79 x 33 x 32 mm, ~152 g. About 4-6 min flight. Model battery placeholder is 72 x 35 x 28: still fits the Deck 2 straps"
+Flight electronics,LiPo balance charger,Budget AC/DC balance charger (e.g. HTRC B6AC / ToolkitRC M6AC),1,30.00,30.00,Estimate (typical budget price),AliExpress / local hobby shop,Must be a proper LiPo balance charger
+Flight electronics,5 V 3 A BEC for sensors + compute,Matek / generic 5 V 3 A UBEC,1,8.00,8.00,Estimate (typical budget price),AliExpress,Feeds PCB-A 5 V sensor input (6 sensors ~0.9 A) and the Pi; keeps them off the FC's 5 V
+Flight electronics,XT60 connector pair (main power disconnect),XT60 male/female pair,2,1.00,2.00,Estimate (typical budget price),AliExpress,The XT60 is the main power switch for the motors
+Flight electronics,12 mm latching switch (electronics only),12 mm metal latching push switch,1,2.00,2.00,Estimate (typical budget price),AliExpress,Only switch the 5 V electronics; it cannot carry motor current
+Flight electronics,"Silicone wire 14/16 AWG + 24 AWG, heat-shrink",Wire and heat-shrink starter pack,1,8.00,8.00,Estimate (typical budget price),AliExpress,
+AI / camera / face,Compute board,Raspberry Pi Zero 2 W,1,15.00,15.00,Estimate (typical budget price),https://www.sparkfun.com/raspberry-pi-zero-2-w.html,Official price $15; SparkFun shows $19 (out of stock when checked)
+AI / camera / face,microSD card 32 GB,Any class-10 32 GB,1,6.00,6.00,Estimate (typical budget price),Local shop,
+AI / camera / face,Face screen 2 in IPS 240x320,Waveshare 2inch LCD Module (ST7789),1,12.00,12.00,Estimate (typical budget price),https://www.waveshare.com/2inch-LCD-Module.htm,"Module is 58 x 35 mm, visible 40.8 x 30.6: the screen pocket must be resized to this module"
+AI / camera / face,Camera,Pi Zero OV5647 5 MP mini camera (generic),1,8.00,8.00,Estimate (typical budget price),AliExpress,Branded option: Arducam OV5647 mini ~$19.89 (Newegg)
+AI / camera / face,Camera yaw servo,MG90S / SG90 360-degree continuous servo,1,4.00,4.00,Estimate (typical budget price),AliExpress,Limit to +/-180 deg in code (no slip ring needed)
+Sensors,ToF distance sensors,Pololu 3419 VL53L8CX carrier,6,22.95,137.70,Checked online 2026-12-03,https://www.pololu.com/product/3419,"$24.95 each, $22.95 each when buying 5 or more. Most expensive part of the build"
+Sensors,PCB-A sensor hub board fabrication,"JLCPCB 2-layer 100 x 100 mm, 5 pcs",1,5.00,5.00,Estimate (typical budget price),https://cart.jlcpcb.com/quote,Board price only; shipping extra (often $10-25)
+Sensors,Sensor adapter boards fabrication,"JLCPCB small 2-layer, 5-10 pcs (panel of 6 designs)",1,5.00,5.00,Estimate (typical budget price),https://cart.jlcpcb.com/quote,
+Sensors,PCB-A components,"TCA9548APWR, JST-GH headers (6x9-pin, 6x4-pin, 1x6-pin), VH power, SS34, 2 A fuse, R/C",1,12.00,12.00,Estimate (typical budget price),https://www.lcsc.com,Order from LCSC with the JLC boards to share shipping
+Sensors,JST-GH sensor cables ~10 cm,Pre-crimped JST-GH 9-pin and 4-pin leads,12,1.00,12.00,Estimate (typical budget price),AliExpress,
+Hardware,Screw + nut assortment M2 / M2.5 / M3 with nylon-lock nuts,Hex socket assortment kit,1,12.00,12.00,Estimate (typical budget price),AliExpress / Amazon,"Covers the hinge bolts (M3 x 18), arm bolts, motor screws"
+Hardware,"M3 standoffs (4 x 40 mm F-F, 4 x 25 mm M-F)",M3 brass standoff kit + 40 mm pack,1,10.00,10.00,Estimate (typical budget price),AliExpress,
+Hardware,M2.5 standoffs for the Pi,M2.5 nylon standoff kit,1,5.00,5.00,Estimate (typical budget price),AliExpress,
+Hardware,M3 heat-set inserts,M3 x 5 brass insert pack,1,6.00,6.00,Estimate (typical budget price),AliExpress,
+Hardware,Neodymium magnets 6 x 2 mm,N35 pack of 50,1,4.00,4.00,Estimate (typical budget price),AliExpress,Need 4
+Hardware,Battery straps 20 mm,Hook-and-loop strap pair,1,3.00,3.00,Estimate (typical budget price),AliExpress,
+Hardware,"Zip ties, CA glue",Small packs,1,4.00,4.00,Estimate (typical budget price),Local shop,
+Filament,"PLA+ 1 kg (hatches, decks, small parts)",eSUN PLA+ 1.75 mm,1,20.00,20.00,Estimate (typical budget price),Amazon / local,Model needs about 600 g in total
+Filament,"PETG 1 kg (arms, sleeves, locks, stands)",eSUN / generic PETG 1.75 mm,1,20.00,20.00,Estimate (typical budget price),Amazon / local,
+Tools,Soldering iron,Pinecil V2 or budget 60 W adjustable iron,1,20.00,20.00,Estimate (typical budget price),AliExpress,Also used to press in the heat-set inserts
+Tools,Solder 0.6 mm + flux,Leaded or lead-free + flux pen,1,8.00,8.00,Estimate (typical budget price),AliExpress,
+Tools,Digital multimeter,Budget auto-range meter,1,12.00,12.00,Estimate (typical budget price),Local shop,Check for shorts before first power-up
+Tools,Digital calipers,150 mm calipers,1,12.00,12.00,Estimate (typical budget price),AliExpress,To measure your real parts before final printing
+Tools,Hex drivers + small screwdrivers,1.5 / 2 / 2.5 mm hex set,1,8.00,8.00,Estimate (typical budget price),AliExpress,
+Tools,Side cutters + tweezers,Electronics set,1,6.00,6.00,Estimate (typical budget price),AliExpress,
+Tools,LiPo safety bag,Fire-resistant charging bag,1,6.00,6.00,Estimate (typical budget price),AliExpress,Always charge LiPos in it
+
+SUBTOTAL,Flight electronics,,,,233.94,,,
+SUBTOTAL,AI / camera / face,,,,45.00,,,
+SUBTOTAL,Sensors,,,,171.70,,,
+SUBTOTAL,Hardware,,,,44.00,,,
+SUBTOTAL,Filament,,,,40.00,,,
+SUBTOTAL,Tools,,,,72.00,,,
+TOTAL,All parts and tools,,,,606.64,,,"Excludes shipping, import duty and a 3D printer"
+TOTAL,Without tools,,,,534.64,,,If you already have the tools

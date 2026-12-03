@@ -20,6 +20,7 @@ A spherical indoor AI helper drone: a 200 mm two-part 3D-printed shell with a fa
 | `.../Drone_Model/screenshots/` | Renders, CAD views and drawing images |
 | `.../KiCad_Project/build_drone.py` | Script that rebuilds the whole drone model from its dimensions |
 | `.../KiCad_Project/journal_shots.py`, `cad_views.py` | Scripts that render the screenshots |
+| `AI_Companion_Drone_parts_and_prices.csv` | Every part and tool with a budget pick, price (USD) and where to buy; total about $607 |
 | `CHANGELOG.md` | Change history |
 
 ## Drone at a glance
