@@ -2,47 +2,38 @@ Category,Item,Product,Qty,Unit price (USD),Line total (USD),Price status,Store,L
 Flight electronics,Motors 2207 ~1800KV,iFlight XING-E Pro 2207 1800KV,4,20.49,81.96,Checked 2026-12-03,RaceDayQuads,https://www.racedayquads.com/products/iflight-xing-e-pro-2207-1800kv-motor,Low KV on 4S = quieter
 Flight electronics,Flight controller + 4-in-1 ESC stack,SpeedyBee F405 V4 55A 30x30 stack,1,69.99,69.99,Checked 2026-12-03,Pyrodrone,https://pyrodrone.com/products/speedybee-f405-v4-stack-w-55a-3-6s-bls-4in1-esc-30x30mm,Fits the 30.5 mm holes on Deck 1
 Flight electronics,Props 5 in 2-blade low pitch - CW,HQProp 5x3 CW (2-pack),2,3.00,6.00,Approx. (confirm at checkout),GetFPV,https://www.getfpv.com/hqprop-5x3-cw-propeller-2-blade-2-pack.html,Turn by hand to lie along the folded arm
-Flight electronics,Props 5 in 2-blade low pitch - CCW,HQProp 5x3 CCW (2-pack),2,3.00,6.00,Approx. (confirm at checkout),GetFPV,https://www.getfpv.com/hqprop-5x3-ccw-propeller-2-blade-2-pack.html,
+Flight electronics,Props 5 in 2-blade low pitch - CCW,HQProp 5x3 CCW (2-pack),2,3.00,6.00,Approx. (confirm at checkout),GetFPV,https://www.getfpv.com/hqprop-5x3-ccw-propeller-2-blade-2-pack.html,Turn by hand to lie along the folded arm
 Flight electronics,LiPo battery 4S 1300 mAh XT60,CNHL G+ 4S 1300mAh 100C,1,19.99,19.99,Checked 2026-12-03,CNHL (China Hobby Line),https://chinahobbyline.com/products/cnhl-gplus-series-1300mah-14-8v-4s-100c-lipo-battery-with-xt60-plug,"79 x 33 x 32 mm, ~152 g"
 Flight electronics,LiPo balance charger,ToolkitRC M6AC,1,45.00,45.00,Approx. (confirm at checkout),RaceDayQuads,https://www.racedayquads.com/products/toolkitrc-m6ac-300w-15a-1-6s-ac-charger-xt60,Plugs straight into the wall (AC)
 Flight electronics,5 V 3 A BEC (sensors + Pi),Adafruit UBEC 5V 3A,1,10.00,10.00,Approx. (confirm at checkout),Adafruit,https://www.adafruit.com/products/1385,Feeds PCB-A 5 V input and the Pi
 Flight electronics,XT60 connectors (main power),"XT60 power connectors, 5 pairs",1,4.00,4.00,Approx. (confirm at checkout),GetFPV,https://www.getfpv.com/xt60-power-connectors-5-pair.html,XT60 is the main on/off for the motors
 Flight electronics,Electronics on/off switch,16 mm illuminated latching pushbutton,1,2.00,2.00,Approx. (confirm at checkout),Adafruit,https://www.adafruit.com/products/1478,Electronics only. 16 mm: the 12 mm hole in the lower hatch must be enlarged
-Flight electronics,Power wire 16 AWG,"Silicone wire 16 AWG, 1 m",1,2.00,2.00,Approx. (confirm at checkout),GetFPV,https://www.getfpv.com/silicone-wire-16awg-1mtr.html,
-Flight electronics,Signal wire 24 AWG,"Turnigy silicone wire 24 AWG, 1 m",1,2.00,2.00,Approx. (confirm at checkout),HobbyKing,https://hobbyking.com/en_us/turnigy-high-quality-24awg-silicone-wire-1m-black.html,
+Flight electronics,Power wire 16 AWG,"Silicone wire 16 AWG, 1 m",1,2.00,2.00,Approx. (confirm at checkout),GetFPV,https://www.getfpv.com/silicone-wire-16awg-1mtr.html,Battery and ESC power leads
+Flight electronics,Signal wire 24 AWG,"Turnigy silicone wire 24 AWG, 1 m",1,2.00,2.00,Approx. (confirm at checkout),HobbyKing,https://hobbyking.com/en_us/turnigy-high-quality-24awg-silicone-wire-1m-black.html,"Servo, BEC and sensor wiring"
 AI / camera / face,Compute board,Raspberry Pi Zero 2 W,1,15.00,15.00,Approx. (confirm at checkout),Raspberry Pi approved reseller,https://www.raspberrypi.com/products/raspberry-pi-zero-2-w/,Page lists resellers near you
-AI / camera / face,microSD card,Raspberry Pi SD card 32 GB,1,10.00,10.00,Approx. (confirm at checkout),Raspberry Pi approved reseller,https://www.raspberrypi.com/products/sd-cards/,
+AI / camera / face,microSD card,Raspberry Pi SD card 32 GB,1,10.00,10.00,Approx. (confirm at checkout),Raspberry Pi approved reseller,https://www.raspberrypi.com/products/sd-cards/,Operating system for the Pi
 AI / camera / face,Face screen 2 in IPS,Waveshare 2inch LCD Module (ST7789),1,12.00,12.00,Approx. (confirm at checkout),Waveshare,https://www.waveshare.com/2inch-LCD-Module.htm,58 x 35 mm: screen pocket must be resized
 AI / camera / face,Camera,Waveshare RPi Zero V1.3 Camera (OV5647),1,12.00,12.00,Approx. (confirm at checkout),Waveshare,https://www.waveshare.com/rpi-zero-v1.3-camera.htm,Comes with the Pi Zero ribbon cable
 AI / camera / face,Camera yaw servo,FS90R continuous rotation micro servo,1,7.50,7.50,Approx. (confirm at checkout),Adafruit,https://www.adafruit.com/products/2442,Limit to +/-180 deg in code
 Sensors,ToF distance sensors,Pololu 3419 VL53L8CX carrier,6,22.95,137.70,Checked 2026-12-03,Pololu,https://www.pololu.com/product/3419,"$24.95 each, $22.95 each for 5+"
 Sensors,PCB-A hub board fabrication,"JLCPCB 2-layer 100 x 100 mm, 5 pcs",1,5.00,5.00,Approx. (confirm at checkout),JLCPCB,https://cart.jlcpcb.com/quote,Upload the Gerber zip; shipping extra
-Sensors,Sensor adapter boards fabrication,JLCPCB small 2-layer boards,1,5.00,5.00,Approx. (confirm at checkout),JLCPCB,https://cart.jlcpcb.com/quote,
+Sensors,Sensor adapter boards fabrication,JLCPCB small 2-layer boards,1,5.00,5.00,Approx. (confirm at checkout),JLCPCB,https://cart.jlcpcb.com/quote,Small boards that connect each Pololu sensor to its cable
 Sensors,I2C multiplexer chip (+ rest of BOM),TI TCA9548APWR (LCSC C130026),1,12.00,12.00,Approx. (confirm at checkout),LCSC,https://www.lcsc.com/product-detail/Signal-Switches-Encoders-Decoders-Multiplexers_Texas-Instruments-TCA9548APWR_C130026.html,Price covers all PCB-A parts from the BOM; order with the JLC boards
-Sensors,JST-GH 9-pin cables,9-pin JST-GH 1.25 cable,6,2.00,12.00,Approx. (confirm at checkout),Abra Electronics,https://abra-electronics.com/interconnects/connectors/jst-connectors/jst-gh/con-jst-gh-9.html,
-Sensors,JST-GH 4-pin cables,"JST-GH 4-pin to 4-pin cable, pack of 5",2,8.00,16.00,Approx. (confirm at checkout),Unmanned Tech,https://www.unmannedtechshop.co.uk/products/male-jst-gh-1-25-4-pin-connectors-to-jst-gh-1-25-4-pin-connectors-cable-pack-of-5,
+Sensors,JST-GH 9-pin cables,9-pin JST-GH 1.25 cable,6,2.00,12.00,Approx. (confirm at checkout),Abra Electronics,https://abra-electronics.com/interconnects/connectors/jst-connectors/jst-gh/con-jst-gh-9.html,Connect the 6 sensors to the hub board
+Sensors,JST-GH 4-pin cables,"JST-GH 4-pin to 4-pin cable, pack of 5",2,8.00,16.00,Approx. (confirm at checkout),Unmanned Tech,https://www.unmannedtechshop.co.uk/products/male-jst-gh-1-25-4-pin-connectors-to-jst-gh-1-25-4-pin-connectors-cable-pack-of-5,Connect the 6 sensors to the hub board (control pins)
 Hardware,Standoffs + screws M3 and M2.5,"SparkFun Standoff Kit, 210 pieces",1,15.00,15.00,Approx. (confirm at checkout),SparkFun,https://www.sparkfun.com/standoff-kit-210-piece.html,Includes M2.5 for the Pi. Stack two 20 mm standoffs if no 40 mm
-Hardware,"M3 bolts (hinge M3x18, arms M3x20)",Flywoo M3 Hardware Pack,1,10.00,10.00,Approx. (confirm at checkout),GetFPV,https://www.getfpv.com/flywoo-m3-hardware-pack.html,
+Hardware,"M3 bolts (hinge M3x18, arms M3x20)",Flywoo M3 Hardware Pack,1,10.00,10.00,Approx. (confirm at checkout),GetFPV,https://www.getfpv.com/flywoo-m3-hardware-pack.html,Arm hinge pins and arm-to-deck bolts
 Hardware,M3 nylon-insert lock nuts,"M3 nylon-insert locknuts, 20 pack",1,6.00,6.00,Approx. (confirm at checkout),Zoro,https://www.zoro.com/x1-tools-m3-x-05-mm-corrosion-resistant-18-8-stainless-steel-nylon-insert-locknuts-20pk-x1e-fas-nut-loc-2152x20/i/G322853657/,Need 12
 Hardware,M3 heat-set inserts,"Heat-set inserts M3 standard, 100 pcs",1,8.00,8.00,Approx. (confirm at checkout),Prusa,https://www.prusa3d.com/product/heat-set-inserts-m3-standard-100-pcs/,Need 4
 Hardware,Magnets for Lock A,K&J D41 disc magnet 1/4 x 1/16 in,4,0.40,1.60,Approx. (confirm at checkout),K&J Magnetics,https://www.kjmagnetics.com/d41-neodymium-disc-magnet,"6.35 x 1.6 mm, fits the 6.4 mm pocket"
-Hardware,Battery straps 20 mm,Lumenier Kevlar LiPo strap 20x250 (3 pcs),1,8.00,8.00,Approx. (confirm at checkout),GetFPV,https://www.getfpv.com/lumenier-indestructible-kevlar-lipo-strap-20x250mm-3pcs.html,
-Hardware,Zip ties,"Dronebuildr zip ties, pack of 20",1,3.00,3.00,Approx. (confirm at checkout),Unmanned Tech,https://www.unmannedtechshop.co.uk/products/dronebuildr-zip-tie-cable-tie-pack-of-20,
+Hardware,Battery straps 20 mm,Lumenier Kevlar LiPo strap 20x250 (3 pcs),1,8.00,8.00,Approx. (confirm at checkout),GetFPV,https://www.getfpv.com/lumenier-indestructible-kevlar-lipo-strap-20x250mm-3pcs.html,Hold the battery on Deck 2
+Hardware,Zip ties,"Dronebuildr zip ties, pack of 20",1,3.00,3.00,Approx. (confirm at checkout),Unmanned Tech,https://www.unmannedtechshop.co.uk/products/dronebuildr-zip-tie-cable-tie-pack-of-20,Tie cables to the decks
 Filament,"PLA 1 kg (hatches, decks, small parts)",eSUN PLA 1.75 mm 1 kg,1,22.00,22.00,Approx. (confirm at checkout),MatterHackers,https://www.matterhackers.com/store/l/esun-pla-filament-175mm-1kg/sk/MD4HUVUS,Model needs ~600 g in total
-Filament,"PETG 1 kg (arms, sleeves, locks, stands)",MH Build Series PETG 1.75 mm 1 kg,1,20.00,20.00,Approx. (confirm at checkout),MatterHackers,https://www.matterhackers.com/store/l/gray-mh-build-series-petg-filament-175mm-1kg/sk/MSNJXN9N,
+Filament,"PETG 1 kg (arms, sleeves, locks, stands)",MH Build Series PETG 1.75 mm 1 kg,1,20.00,20.00,Approx. (confirm at checkout),MatterHackers,https://www.matterhackers.com/store/l/gray-mh-build-series-petg-filament-175mm-1kg/sk/MSNJXN9N,Tough parts that flex or take load
 Tools,Soldering iron,Pinecil smart mini soldering iron,1,26.00,26.00,Approx. (confirm at checkout),PINE64,https://pine64.com/product/pinecil-smart-mini-portable-soldering-iron/,Also presses in the heat-set inserts
-Tools,Solder,"60/40 rosin core 0.5 mm, 50 g",1,6.00,6.00,Approx. (confirm at checkout),Adafruit,https://www.adafruit.com/products/1886,
-Tools,Multimeter,Digital Multimeter Model 9205B+,1,25.00,25.00,Approx. (confirm at checkout),Adafruit,https://www.adafruit.com/products/2034,
+Tools,Solder,"60/40 rosin core 0.5 mm, 50 g",1,6.00,6.00,Approx. (confirm at checkout),Adafruit,https://www.adafruit.com/products/1886,Soldering the boards and wires
+Tools,Multimeter,Digital Multimeter Model 9205B+,1,25.00,25.00,Approx. (confirm at checkout),Adafruit,https://www.adafruit.com/products/2034,Check for shorts before first power-up
 Tools,Calipers,Premium digital stainless steel calipers,1,20.00,20.00,Approx. (confirm at checkout),Adafruit,https://www.adafruit.com/products/1724,Measure real parts before final printing
-Tools,Hex drivers,RDQ hex driver set 1.5 / 2.0 / 2.5 / 3.0 mm,1,10.00,10.00,Approx. (confirm at checkout),GetFPV,https://www.getfpv.com/rdq-hex-driver-tool-set-1-5-2-0-2-5-3-0mm.html,
-Tools,Flush cutters,Flush diagonal cutters,1,7.00,7.00,Approx. (confirm at checkout),Adafruit,https://www.adafruit.com/product/152,
+Tools,Hex drivers,RDQ hex driver set 1.5 / 2.0 / 2.5 / 3.0 mm,1,10.00,10.00,Approx. (confirm at checkout),GetFPV,https://www.getfpv.com/rdq-hex-driver-tool-set-1-5-2-0-2-5-3-0mm.html,All M2/M2.5/M3 screws
+Tools,Flush cutters,Flush diagonal cutters,1,7.00,7.00,Approx. (confirm at checkout),Adafruit,https://www.adafruit.com/product/152,"Trimming wires, zip ties and print supports"
 Tools,LiPo safety bag,Lipo-Safe Bag,1,8.00,8.00,Approx. (confirm at checkout),GetFPV,https://www.getfpv.com/lipo-safe-bag.html,Always charge LiPos in it
-
-SUBTOTAL,Flight electronics,,,,248.94,,,,
-SUBTOTAL,AI / camera / face,,,,56.50,,,,
-SUBTOTAL,Sensors,,,,187.70,,,,
-SUBTOTAL,Hardware,,,,51.60,,,,
-SUBTOTAL,Filament,,,,42.00,,,,
-SUBTOTAL,Tools,,,,102.00,,,,
-TOTAL,All parts and tools,,,,688.74,,,,"Excludes shipping, import duty and a 3D printer"
-TOTAL,Without tools,,,,586.74,,,,
